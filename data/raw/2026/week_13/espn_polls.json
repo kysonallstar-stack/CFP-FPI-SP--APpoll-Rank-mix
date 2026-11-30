@@ -1,0 +1,223 @@
+{
+ "ap": [
+  {
+   "id": 61,
+   "rank": 1,
+   "points": 1738.0,
+   "first_place_votes": 58
+  },
+  {
+   "id": 254,
+   "rank": 2,
+   "points": 1686.0,
+   "first_place_votes": 12
+  },
+  {
+   "id": 87,
+   "rank": 3,
+   "points": 1612.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2390,
+   "rank": 4,
+   "points": 1527.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 251,
+   "rank": 5,
+   "points": 1462.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2633,
+   "rank": 6,
+   "points": 1367.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 154,
+   "rank": 7,
+   "points": 1348.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2641,
+   "rank": 8,
+   "points": 1278.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 252,
+   "rank": 9,
+   "points": 1172.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 84,
+   "rank": 10,
+   "points": 1124.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2294,
+   "rank": 11,
+   "points": 1069.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 30,
+   "rank": 12,
+   "points": 942.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 333,
+   "rank": 13,
+   "points": 899.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 12,
+   "rank": 14,
+   "points": 788.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 26,
+   "rank": 15,
+   "points": 771.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 248,
+   "rank": 16,
+   "points": 649.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 201,
+   "rank": 17,
+   "points": 554.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 57,
+   "rank": 18,
+   "points": 450.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 264,
+   "rank": 19,
+   "points": 313.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 194,
+   "rank": 20,
+   "points": 303.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2483,
+   "rank": 21,
+   "points": 299.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2335,
+   "rank": 22,
+   "points": 281.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 68,
+   "rank": 23,
+   "points": 276.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 145,
+   "rank": 24,
+   "points": 252.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2,
+   "rank": 25,
+   "points": 247.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 96,
+   "rank": null,
+   "points": 118.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 167,
+   "rank": null,
+   "points": 107.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2636,
+   "rank": null,
+   "points": 48.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2649,
+   "rank": null,
+   "points": 27.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2449,
+   "rank": null,
+   "points": 14.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 197,
+   "rank": null,
+   "points": 9.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 97,
+   "rank": null,
+   "points": 8.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 275,
+   "rank": null,
+   "points": 5.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 55,
+   "rank": null,
+   "points": 3.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 2084,
+   "rank": null,
+   "points": 2.0,
+   "first_place_votes": 0
+  },
+  {
+   "id": 142,
+   "rank": null,
+   "points": 2.0,
+   "first_place_votes": 0
+  }
+ ],
+ "ap_week": 14,
+ "ap_updated": "2026-11-29T22:14Z",
+ "fetched_at": "2026-11-30T01:56:08+00:00"
+}
