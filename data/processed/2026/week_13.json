@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 13,
- "generated_at": "2026-11-30T01:56:08+00:00",
+ "generated_at": "2026-12-03T18:53:55+00:00",
  "teams": [
   {
    "id": 2005,
@@ -1919,61 +1919,61 @@
     "first_place_votes": 0
    },
    {
-    "id": 333,
+    "id": 2390,
     "rank": 6,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 2390,
+    "id": 154,
     "rank": 7,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 154,
+    "id": 252,
     "rank": 8,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 26,
+    "id": 2641,
     "rank": 9,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 252,
+    "id": 2294,
     "rank": 10,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 2641,
+    "id": 84,
     "rank": 11,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 2483,
+    "id": 30,
     "rank": 12,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 2294,
+    "id": 333,
     "rank": 13,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 84,
+    "id": 26,
     "rank": 14,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 30,
+    "id": 201,
     "rank": 15,
     "points": 0.0,
     "first_place_votes": 0
@@ -1985,7 +1985,7 @@
     "first_place_votes": 0
    },
    {
-    "id": 201,
+    "id": 2483,
     "rank": 17,
     "points": 0.0,
     "first_place_votes": 0
@@ -1997,43 +1997,43 @@
     "first_place_votes": 0
    },
    {
-    "id": 97,
+    "id": 57,
     "rank": 19,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 57,
+    "id": 194,
     "rank": 20,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 194,
+    "id": 145,
     "rank": 21,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 145,
+    "id": 264,
     "rank": 22,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 142,
+    "id": 2,
     "rank": 23,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 264,
+    "id": 96,
     "rank": 24,
     "points": 0.0,
     "first_place_votes": 0
    },
    {
-    "id": 158,
+    "id": 275,
     "rank": 25,
     "points": 0.0,
     "first_place_votes": 0
@@ -19187,7 +19187,7 @@
   "fpi": 13,
   "elo": 13,
   "ap": 13,
-  "cfp": 12
+  "cfp": 13
  },
  "origins": {
   "sp": "cfbd",
@@ -19196,8 +19196,6 @@
   "ap": "espn",
   "cfp": "espn"
  },
- "stale": {
-  "cfp": 12
- },
+ "stale": {},
  "missing": []
 }
