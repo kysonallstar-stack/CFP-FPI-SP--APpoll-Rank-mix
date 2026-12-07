@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 13,
- "generated_at": "2026-12-03T18:53:55+00:00",
+ "generated_at": "2026-12-07T01:52:37+00:00",
  "teams": [
   {
    "id": 2005,
@@ -19011,25 +19011,6 @@
    "away_points": null
   },
   {
-   "id": 401869533,
-   "week": 14,
-   "start": "2026-12-05T01:00:00.000Z",
-   "neutral": true,
-   "conference_game": false,
-   "completed": false,
-   "notes": "Edward Jones Big 12 Championship",
-   "home_id": 254,
-   "home_name": "Utah",
-   "home_fbs": true,
-   "home_conference": "Big 12",
-   "home_points": null,
-   "away_id": 2641,
-   "away_name": "Texas Tech",
-   "away_fbs": true,
-   "away_conference": "Big 12",
-   "away_points": null
-  },
-  {
    "id": 401869542,
    "week": 14,
    "start": "2026-12-05T01:00:00.000Z",
@@ -19046,6 +19027,25 @@
    "away_name": "San Diego State",
    "away_fbs": true,
    "away_conference": "Pac-12",
+   "away_points": null
+  },
+  {
+   "id": 401869533,
+   "week": 14,
+   "start": "2026-12-05T01:00:00.000Z",
+   "neutral": true,
+   "conference_game": false,
+   "completed": false,
+   "notes": "Edward Jones Big 12 Championship",
+   "home_id": 254,
+   "home_name": "Utah",
+   "home_fbs": true,
+   "home_conference": "Big 12",
+   "home_points": null,
+   "away_id": 2641,
+   "away_name": "Texas Tech",
+   "away_fbs": true,
+   "away_conference": "Big 12",
    "away_points": null
   },
   {
@@ -19125,6 +19125,25 @@
    "away_points": null
   },
   {
+   "id": 401869534,
+   "week": 14,
+   "start": "2026-12-06T01:00:00.000Z",
+   "neutral": true,
+   "conference_game": false,
+   "completed": false,
+   "notes": "Big Ten Championship",
+   "home_id": 84,
+   "home_name": "Indiana",
+   "home_fbs": true,
+   "home_conference": "Big Ten",
+   "home_points": null,
+   "away_id": 26,
+   "away_name": "UCLA",
+   "away_fbs": true,
+   "away_conference": "Big Ten",
+   "away_points": null
+  },
+  {
    "id": 401869532,
    "week": 14,
    "start": "2026-12-06T01:00:00.000Z",
@@ -19141,25 +19160,6 @@
    "away_name": "North Texas",
    "away_fbs": true,
    "away_conference": "American Athletic",
-   "away_points": null
-  },
-  {
-   "id": 401869534,
-   "week": 14,
-   "start": "2026-12-06T01:00:00.000Z",
-   "neutral": true,
-   "conference_game": false,
-   "completed": false,
-   "notes": "Big Ten Championship",
-   "home_id": 26,
-   "home_name": "UCLA",
-   "home_fbs": true,
-   "home_conference": "Big Ten",
-   "home_points": null,
-   "away_id": 84,
-   "away_name": "Indiana",
-   "away_fbs": true,
-   "away_conference": "Big Ten",
    "away_points": null
   },
   {
