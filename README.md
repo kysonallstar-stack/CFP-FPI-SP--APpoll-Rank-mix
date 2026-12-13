@@ -108,7 +108,10 @@ bracket. The What-if tab redraws it with your picks.
 committee's final rankings are out, the site stops simulating and shows the
 real field: seeds, byes and first-round matchups, taken from the committee's
 ranking and the actual champions. Replaying 2025 this way reproduces the
-actual 2025 bracket exactly.
+actual 2025 bracket exactly. The committee only publishes a Top 25, so when an
+automatic bid goes to an unranked team (2026: no Group of 6 team was ranked),
+the teams in the announced bracket (read from ESPN's postseason schedule) come
+first, then our own committee score.
 
 **10. The offseason.** From February through July the weekly job exits
 without doing anything. In August it picks up the new season on its own.
@@ -169,6 +172,10 @@ be late. So:
     data products and can change without notice. Each one falls back to
     CollegeFootballData (older SP+/FPI, Top 25 only) if it can't be read, and
     the pipeline logs a warning.
+  - ESPN's SP+ table abbreviates names ("N. Mex. St."). Up to three names we
+    don't recognize are skipped (those teams use CollegeFootballData's SP+);
+    more than that and the whole table falls back. Either way the phone
+    notification says so; add the name to `config/team_aliases.yaml`.
   - ESPN's SP+ article gets a new id each season (the number in its web
     address); add it to `espn.sp_article_id` in `config.yaml`.
   - Committee rankings have no points, so rank *r* is treated as 26 − *r*.
@@ -176,6 +183,10 @@ be late. So:
     until the real matchups are scheduled.
 
 ## How well does it work?
+
+The 2026 season is reviewed in [reports/REVIEW_2026.md](reports/REVIEW_2026.md):
+real SP+/FPI predictions scored week by week, playoff odds against the actual
+field, and the committee model against the weekly CFP rankings.
 
 See [reports/BACKTEST.md](reports/BACKTEST.md). In short, replaying 2024 and
 2025 week by week (with Elo and our own margin rating standing in for SP+/FPI,

@@ -406,11 +406,17 @@ def leverage(season: Season, res: dict, week: int, min_side: int, z_min: float, 
     return out if top_n is None else out[:top_n]
 
 
-def final_field(week_data: dict, cfg: dict) -> dict | None:
+def final_field(week_data: dict, cfg: dict, tiebreak: dict | None = None) -> dict | None:
     """Selection Day: the real field, once every conference title game is final
     and the committee's final rankings (released after them) are available.
     Seeds come from the committee's ranking and the actual champions, run
-    through the same selection rules the simulation uses. Otherwise None."""
+    through the same selection rules the simulation uses. Otherwise None.
+
+    The committee publishes only a Top 25, but an auto-bid can go to a team
+    outside it (2026: no Group of 6 team was ranked). Unranked teams are
+    therefore ordered by: in the announced bracket (week_data["playoff_field"],
+    read from ESPN's postseason schedule) first, then `tiebreak` (team id ->
+    our committee score). Never by list order, which is alphabetical."""
     pcfg = cfg["playoff"]
     is_title = lambda g: "Championship" in (g.get("notes") or "") and g["home_fbs"] and g["away_fbs"]
     titles = [g for g in week_data["games_completed"] if is_title(g)]
@@ -425,14 +431,23 @@ def final_field(week_data: dict, cfg: dict) -> dict | None:
     teams = week_data["teams"]
     ids = [t["id"] for t in teams]
     idx = {t: i for i, t in enumerate(ids)}
-    rank = {p["id"]: p["rank"] for p in cfp}
-    score = np.array([-rank.get(t, 100 + i) for i, t in enumerate(ids)], dtype=float)  # unranked: behind all ranked
+    rank = {p["id"]: p["rank"] for p in cfp if p.get("rank")}
+    announced = set(week_data.get("playoff_field") or [])
+    tb = {int(k): v for k, v in (tiebreak or {}).items()}
+    lo = min(tb.values(), default=0.0)
+    def unranked(t):            # always behind every ranked team (-1..-25)
+        return (-500.0 if t in announced else -1000.0) + min(tb.get(t, lo) - lo, 400.0) / 1000
+    score = np.array([-rank[t] if t in rank else unranked(t) for t in ids], dtype=float)
     champ = np.zeros(len(ids), dtype=bool)
     in_title = np.zeros(len(ids), dtype=bool)
     for g in titles:
         champ[idx[g["home_id"] if g["home_points"] > g["away_points"] else g["away_id"]]] = True
         in_title[[idx[g["home_id"]], idx[g["away_id"]]]] = True
     order = pick_field(score, champ, [t["conference"] for t in teams], idx.get(pcfg["notre_dame_id"]), pcfg)
+    if len(announced) == pcfg["field_size"] and {ids[t] for t in order} != announced:
+        log.warning("Computed playoff field differs from the announced one: computed-only %s, announced-only %s",
+                    sorted(teams[t]["name"] for t in order if ids[t] not in announced),
+                    sorted(teams[idx[t]]["name"] for t in announced - {ids[t] for t in order} if t in idx))
     seeds = [{"seed": k + 1, "id": ids[t], "team": teams[t]["name"], "cfp_rank": rank.get(ids[t]),
               "champion": bool(champ[t]), "bye": k < pcfg["byes"]} for k, t in enumerate(order)]
     by_seed = {x["seed"]: x for x in seeds}
@@ -450,7 +465,9 @@ def final_field(week_data: dict, cfg: dict) -> dict | None:
 def run(week_data: dict, cfg: dict, n_sims: int, seed: int | None) -> dict:
     ratings = blend_week(week_data, cfg)
     season = Season(week_data, ratings, cfg)
-    final = final_field(week_data, cfg)
+    ccfg = cfg["committee"]
+    committee_score = {r["id"]: r["selection_rating"] - ccfg["loss_penalty"] * r["losses"] for r in ratings["teams"]}
+    final = final_field(week_data, cfg, committee_score)
     if final:
         # The field is set: report certainties instead of simulating.
         wins = np.array([[{str(r["id"]): r for r in ratings["teams"]}[t]["wins"] for t in season.ids]], dtype=float)

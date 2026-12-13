@@ -49,3 +49,18 @@ def test_real_ranking_moves_notify():
 def test_playoff_field_set():
     title, _ = build_message(data(final={"seeds": []}), data())
     assert title == "CFB Blend: the playoff field is set"
+
+
+def test_new_data_problem_pings_and_is_listed():
+    prev = data()
+    new = {**data(), "input_problems": ["SP+ came from CollegeFootballData"]}
+    assert reasons(new, prev) == ["A data source needs attention"]
+    title, body = build_message(new, prev)
+    assert "Data problem: SP+ came from CollegeFootballData" in body
+    assert reasons(new, copy.deepcopy(new)) == []          # same problem again: no new ping
+
+
+def test_changed_playoff_field_pings():
+    prev = data(final={"seeds": [{"seed": 12, "team": "Air Force"}]})
+    new = data(final={"seeds": [{"seed": 12, "team": "Boise State"}]})
+    assert reasons(new, prev) == ["The playoff field changed"]

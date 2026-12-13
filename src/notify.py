@@ -4,7 +4,8 @@ Compares the new site/data.json with the previous version and sends a short
 summary: the week, top playoff odds, the biggest movers, and anything still
 waiting on a poll. Sends nothing unless something worth
 knowing changed: a new week, a new AP poll or CFP ranking, an input that had
-been out of date catching up, the playoff field being set, or a real move in
+been out of date catching up, the playoff field being set or changing, a data
+source newly failing (e.g. ESPN's SP+ falling back to CFBD), or a real move in
 the rankings (see reasons()). Small drift updates the site without a ping.
 
 The ntfy topic works like a password (anyone who knows it can read or post),
@@ -53,6 +54,10 @@ def reasons(new: dict, prev: dict | None) -> list[str]:
         out.append(f"Week {new['week']} update")
     if new.get("final_field") and not prev.get("final_field"):
         out.append("The playoff field is set")
+    elif new.get("final_field") and new["final_field"]["seeds"] != prev["final_field"]["seeds"]:
+        out.append("The playoff field changed")
+    if set(new.get("input_problems") or []) - set(prev.get("input_problems") or []):
+        out.append("A data source needs attention")
     old = {t["id"]: t for t in prev["teams"]}
     changed = lambda key: any(t.get(key) != old.get(t["id"], {}).get(key) for t in new["teams"])
     if changed("cfp"):
@@ -100,6 +105,8 @@ def build_message(new: dict, prev: dict | None) -> tuple[str, str] | None:
     if new.get("week_games"):
         g = new["week_games"][0]          # sorted best matchup first
         lines.append(f"Game of the week: {g['away']} at {g['home']}")
+    for problem in new.get("input_problems") or []:
+        lines.append("Data problem: " + problem)
     for k, wk in (new.get("stale") or {}).items():
         lines.append(f"{LABEL.get(k, k)} still from week {wk}; it will be picked up when it's released.")
     return title, "\n".join(lines)

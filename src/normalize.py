@@ -83,11 +83,13 @@ def _load_rating(wdir: Path, key: str, reg: TeamRegistry) -> tuple[dict[int, flo
     (fresher) wins when it exists; otherwise CFBD's."""
     cfbd_file, field, espn_file, espn_field = RATING_SOURCES[key]
     espn = _read(wdir / espn_file) if espn_file else None
-    if espn and espn.get("teams"):
-        return {t["id"]: t[espn_field] for t in espn["teams"]}, "espn"
     rows = _read(wdir / cfbd_file)
-    if rows:
-        return _ratings(rows, field, reg, key), "cfbd"
+    cfbd = _ratings(rows, field, reg, key) if rows else {}
+    if espn and espn.get("teams"):
+        # Teams ESPN's table skipped (an unrecognized name) keep CFBD's value.
+        return {**cfbd, **{t["id"]: t[espn_field] for t in espn["teams"]}}, "espn"
+    if cfbd:
+        return cfbd, "cfbd"
     return None
 
 
@@ -155,6 +157,7 @@ def build_week(season_dir: Path, n: int, reg: TeamRegistry, cfg: dict) -> dict:
                 break
         if polls[key] is None and key == "ap":
             missing.append("ap")
+    _, playoff = latest_file("espn_playoff.json")
 
     return {
         "season": int(season_dir.name), "week": n,
@@ -171,6 +174,10 @@ def build_week(season_dir: Path, n: int, reg: TeamRegistry, cfg: dict) -> dict:
         # been released yet (e.g. Monday, before Tuesday's CFP rankings).
         "stale": {k: w for k, w in sources.items() if w is not None and w < n},
         "missing": missing,
+        # The announced playoff teams (ESPN's postseason schedule), once they're out.
+        "playoff_field": playoff["teams"] if playoff else None,
+        # SP+ rows ESPN's table had under names we don't recognize (those teams use CFBD).
+        "sp_skipped": (_read(wdirs[n] / "espn_sp.json") or {}).get("skipped") or [],
     }
 
 

@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 1,
- "generated_at": "2026-12-07T01:52:37+00:00",
+ "generated_at": "2026-12-13T01:37:45+00:00",
  "teams": [
   {
    "id": 2005,
@@ -18702,5 +18702,7 @@
  "missing": [
   "sp",
   "fpi"
- ]
+ ],
+ "playoff_field": null,
+ "sp_skipped": []
 }

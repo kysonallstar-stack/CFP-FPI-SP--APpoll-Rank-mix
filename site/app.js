@@ -356,8 +356,9 @@ async function simulateWhatif() {
 function initWhatif() {
   const wf = state.data.whatif;
   if (!wf) {
+    // Replaces #wi-bracket too: init() must not assume it exists.
     $("#wi-body").innerHTML = `<p>The playoff field is set, so there's nothing left to simulate.
-      See <a href="#games">the bracket</a>.</p>`;
+      See <a href="#bracket">the bracket</a>.</p>`;
     return;
   }
   $("#wi-sims").textContent = WI_SIMS.toLocaleString();
@@ -524,7 +525,7 @@ function init(data) {
   $("#rank-table tbody").addEventListener("keydown", (e) => { if (e.key === "Enter") openRow(e); });
   $("#view-disagree").addEventListener("click", openRow);
   $("#bracket").addEventListener("click", openRow);
-  $("#wi-bracket").addEventListener("click", openRow);
+  $("#wi-bracket")?.addEventListener("click", openRow);   // gone once the field is set
 
   window.addEventListener("hashchange", route);
   route();

@@ -1,0 +1,973 @@
+{
+ "modified": "2026-12-06T14:33:44Z",
+ "teams": [
+  {
+   "id": 61,
+   "rank": 1,
+   "rating": 36.0,
+   "wins": 12,
+   "losses": 1
+  },
+  {
+   "id": 154,
+   "rank": 2,
+   "rating": 25.4,
+   "wins": 12,
+   "losses": 1
+  },
+  {
+   "id": 87,
+   "rank": 3,
+   "rating": 25.4,
+   "wins": 11,
+   "losses": 1
+  },
+  {
+   "id": 194,
+   "rank": 4,
+   "rating": 25.1,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 2390,
+   "rank": 5,
+   "rating": 24.7,
+   "wins": 11,
+   "losses": 2
+  },
+  {
+   "id": 254,
+   "rank": 6,
+   "rating": 23.8,
+   "wins": 13,
+   "losses": 0
+  },
+  {
+   "id": 333,
+   "rank": 7,
+   "rating": 23.8,
+   "wins": 9,
+   "losses": 3
+  },
+  {
+   "id": 2633,
+   "rank": 8,
+   "rating": 23.7,
+   "wins": 10,
+   "losses": 2
+  },
+  {
+   "id": 251,
+   "rank": 9,
+   "rating": 23.0,
+   "wins": 10,
+   "losses": 3
+  },
+  {
+   "id": 84,
+   "rank": 10,
+   "rating": 22.9,
+   "wins": 11,
+   "losses": 2
+  },
+  {
+   "id": 2641,
+   "rank": 11,
+   "rating": 21.1,
+   "wins": 11,
+   "losses": 2
+  },
+  {
+   "id": 252,
+   "rank": 12,
+   "rating": 20.5,
+   "wins": 10,
+   "losses": 2
+  },
+  {
+   "id": 2294,
+   "rank": 13,
+   "rating": 20.3,
+   "wins": 10,
+   "losses": 2
+  },
+  {
+   "id": 99,
+   "rank": 14,
+   "rating": 20.0,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 2483,
+   "rank": 15,
+   "rating": 19.3,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 2335,
+   "rank": 16,
+   "rating": 18.6,
+   "wins": 11,
+   "losses": 2
+  },
+  {
+   "id": 12,
+   "rank": 17,
+   "rating": 17.8,
+   "wins": 9,
+   "losses": 3
+  },
+  {
+   "id": 30,
+   "rank": 18,
+   "rating": 17.7,
+   "wins": 9,
+   "losses": 3
+  },
+  {
+   "id": 145,
+   "rank": 19,
+   "rating": 17.6,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 97,
+   "rank": 20,
+   "rating": 17.2,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 26,
+   "rank": 21,
+   "rating": 15.5,
+   "wins": 10,
+   "losses": 3
+  },
+  {
+   "id": 68,
+   "rank": 22,
+   "rating": 14.7,
+   "wins": 11,
+   "losses": 2
+  },
+  {
+   "id": 167,
+   "rank": 23,
+   "rating": 14.5,
+   "wins": 11,
+   "losses": 2
+  },
+  {
+   "id": 256,
+   "rank": 24,
+   "rating": 14.1,
+   "wins": 9,
+   "losses": 3
+  },
+  {
+   "id": 197,
+   "rank": 25,
+   "rating": 14.1,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 275,
+   "rank": 26,
+   "rating": 13.9,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 248,
+   "rank": 27,
+   "rating": 13.2,
+   "wins": 9,
+   "losses": 3
+  },
+  {
+   "id": 158,
+   "rank": 28,
+   "rating": 12.9,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 213,
+   "rank": 29,
+   "rating": 11.1,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 2,
+   "rank": 30,
+   "rating": 10.6,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 77,
+   "rank": 31,
+   "rating": 10.5,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 142,
+   "rank": 32,
+   "rating": 10.3,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 2449,
+   "rank": 33,
+   "rating": 10.3,
+   "wins": 10,
+   "losses": 3
+  },
+  {
+   "id": 264,
+   "rank": 34,
+   "rating": 10.1,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 201,
+   "rank": 35,
+   "rating": 10.0,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 57,
+   "rank": 36,
+   "rating": 10.0,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 290,
+   "rank": 37,
+   "rating": 9.7,
+   "wins": 9,
+   "losses": 4
+  },
+  {
+   "id": 235,
+   "rank": 38,
+   "rating": 8.8,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 258,
+   "rank": 39,
+   "rating": 8.8,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 239,
+   "rank": 40,
+   "rating": 8.7,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 2579,
+   "rank": 41,
+   "rating": 8.5,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 2567,
+   "rank": 42,
+   "rating": 7.7,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 326,
+   "rank": 43,
+   "rating": 7.5,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 204,
+   "rank": 44,
+   "rating": 7.4,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 96,
+   "rank": 45,
+   "rating": 6.8,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 150,
+   "rank": 46,
+   "rating": 6.6,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 309,
+   "rank": 47,
+   "rating": 6.2,
+   "wins": 9,
+   "losses": 3
+  },
+  {
+   "id": 55,
+   "rank": 48,
+   "rating": 5.5,
+   "wins": 10,
+   "losses": 3
+  },
+  {
+   "id": 2649,
+   "rank": 49,
+   "rating": 4.7,
+   "wins": 11,
+   "losses": 2
+  },
+  {
+   "id": 245,
+   "rank": 50,
+   "rating": 4.1,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 202,
+   "rank": 51,
+   "rating": 4.1,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 356,
+   "rank": 52,
+   "rating": 3.7,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 221,
+   "rank": 53,
+   "rating": 3.6,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 153,
+   "rank": 54,
+   "rating": 3.5,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 2226,
+   "rank": 55,
+   "rating": 3.5,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 2005,
+   "rank": 56,
+   "rating": 3.4,
+   "wins": 9,
+   "losses": 3
+  },
+  {
+   "id": 2305,
+   "rank": 57,
+   "rating": 3.2,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 2636,
+   "rank": 58,
+   "rating": 3.1,
+   "wins": 11,
+   "losses": 2
+  },
+  {
+   "id": 249,
+   "rank": 59,
+   "rating": 3.0,
+   "wins": 8,
+   "losses": 5
+  },
+  {
+   "id": 2711,
+   "rank": 60,
+   "rating": 2.7,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 228,
+   "rank": 61,
+   "rating": 2.6,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 130,
+   "rank": 62,
+   "rating": 2.4,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 2306,
+   "rank": 63,
+   "rating": 2.4,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 2628,
+   "rank": 64,
+   "rating": 2.3,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 344,
+   "rank": 65,
+   "rating": 2.3,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 52,
+   "rank": 66,
+   "rating": 2.2,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 58,
+   "rank": 67,
+   "rating": 1.2,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 2348,
+   "rank": 68,
+   "rating": 1.1,
+   "wins": 9,
+   "losses": 4
+  },
+  {
+   "id": 278,
+   "rank": 69,
+   "rating": 0.9,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 2439,
+   "rank": 70,
+   "rating": 0.6,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 2116,
+   "rank": 71,
+   "rating": 0.5,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 9,
+   "rank": 72,
+   "rating": -0.3,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 41,
+   "rank": 73,
+   "rating": -0.4,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 259,
+   "rank": 74,
+   "rating": -0.4,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 66,
+   "rank": 75,
+   "rating": -1.0,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 195,
+   "rank": 76,
+   "rating": -1.6,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 193,
+   "rank": 77,
+   "rating": -1.8,
+   "wins": 8,
+   "losses": 4
+  },
+  {
+   "id": 349,
+   "rank": 78,
+   "rating": -1.8,
+   "wins": 6,
+   "losses": 5
+  },
+  {
+   "id": 2132,
+   "rank": 79,
+   "rating": -2.2,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 152,
+   "rank": 80,
+   "rating": -2.4,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 2426,
+   "rank": 81,
+   "rating": -2.4,
+   "wins": 5,
+   "losses": 6
+  },
+  {
+   "id": 38,
+   "rank": 82,
+   "rating": -2.7,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 120,
+   "rank": 83,
+   "rating": -2.9,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 135,
+   "rank": 84,
+   "rating": -3.0,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 238,
+   "rank": 85,
+   "rating": -3.0,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 2440,
+   "rank": 86,
+   "rating": -3.7,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 2751,
+   "rank": 87,
+   "rating": -4.1,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 127,
+   "rank": 88,
+   "rating": -4.6,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 151,
+   "rank": 89,
+   "rating": -4.7,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 2026,
+   "rank": 90,
+   "rating": -4.8,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 5,
+   "rank": 91,
+   "rating": -5.2,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 21,
+   "rank": 92,
+   "rating": -5.5,
+   "wins": 6,
+   "losses": 7
+  },
+  {
+   "id": 2084,
+   "rank": 93,
+   "rating": -5.7,
+   "wins": 9,
+   "losses": 4
+  },
+  {
+   "id": 277,
+   "rank": 94,
+   "rating": -5.9,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 338,
+   "rank": 95,
+   "rating": -5.9,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 8,
+   "rank": 96,
+   "rating": -6.0,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 24,
+   "rank": 97,
+   "rating": -7.1,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 328,
+   "rank": 98,
+   "rating": -7.1,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 183,
+   "rank": 99,
+   "rating": -7.2,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 48,
+   "rank": 100,
+   "rating": -7.6,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 2247,
+   "rank": 101,
+   "rating": -8.4,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 2509,
+   "rank": 102,
+   "rating": -8.5,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 6,
+   "rank": 103,
+   "rating": -9.0,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 2032,
+   "rank": 104,
+   "rating": -9.0,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 2655,
+   "rank": 105,
+   "rating": -9.1,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 2393,
+   "rank": 106,
+   "rating": -9.4,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 276,
+   "rank": 107,
+   "rating": -9.8,
+   "wins": 7,
+   "losses": 5
+  },
+  {
+   "id": 2229,
+   "rank": 108,
+   "rating": -9.8,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 113,
+   "rank": 109,
+   "rating": -9.9,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 324,
+   "rank": 110,
+   "rating": -10.5,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 218,
+   "rank": 111,
+   "rating": -10.7,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 164,
+   "rank": 112,
+   "rating": -11.3,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 59,
+   "rank": 113,
+   "rating": -11.3,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 62,
+   "rank": 114,
+   "rating": -11.3,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 103,
+   "rank": 115,
+   "rating": -11.5,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 2117,
+   "rank": 116,
+   "rating": -12.2,
+   "wins": 6,
+   "losses": 6
+  },
+  {
+   "id": 265,
+   "rank": 117,
+   "rating": -13.0,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 23,
+   "rank": 118,
+   "rating": -13.3,
+   "wins": 5,
+   "losses": 8
+  },
+  {
+   "id": 25,
+   "rank": 119,
+   "rating": -13.9,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 98,
+   "rank": 120,
+   "rating": -14.6,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 36,
+   "rank": 121,
+   "rating": -14.6,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 2623,
+   "rank": 122,
+   "rating": -15.4,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 2572,
+   "rank": 123,
+   "rating": -15.6,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 242,
+   "rank": 124,
+   "rating": -16.8,
+   "wins": 2,
+   "losses": 10
+  },
+  {
+   "id": 295,
+   "rank": 125,
+   "rating": -17.1,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 2199,
+   "rank": 126,
+   "rating": -17.3,
+   "wins": 5,
+   "losses": 7
+  },
+  {
+   "id": 2653,
+   "rank": 127,
+   "rating": -17.9,
+   "wins": 4,
+   "losses": 8
+  },
+  {
+   "id": 189,
+   "rank": 128,
+   "rating": -17.9,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 166,
+   "rank": 129,
+   "rating": -18.6,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 2050,
+   "rank": 130,
+   "rating": -21.6,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 2534,
+   "rank": 131,
+   "rating": -22.8,
+   "wins": 1,
+   "losses": 11
+  },
+  {
+   "id": 2309,
+   "rank": 132,
+   "rating": -23.2,
+   "wins": 3,
+   "losses": 9
+  },
+  {
+   "id": 2433,
+   "rank": 133,
+   "rating": -23.7,
+   "wins": 2,
+   "losses": 10
+  },
+  {
+   "id": 2006,
+   "rank": 134,
+   "rating": -24.7,
+   "wins": 2,
+   "losses": 10
+  },
+  {
+   "id": 2429,
+   "rank": 135,
+   "rating": -24.8,
+   "wins": 1,
+   "losses": 11
+  },
+  {
+   "id": 16,
+   "rank": 136,
+   "rating": -26.4,
+   "wins": 2,
+   "losses": 10
+  },
+  {
+   "id": 2459,
+   "rank": 137,
+   "rating": -27.4,
+   "wins": 1,
+   "losses": 11
+  },
+  {
+   "id": 2638,
+   "rank": 138,
+   "rating": -29.6,
+   "wins": 1,
+   "losses": 11
+  }
+ ],
+ "skipped": [],
+ "fetched_at": "2026-12-13T01:37:33+00:00"
+}

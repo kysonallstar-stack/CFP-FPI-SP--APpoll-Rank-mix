@@ -139,3 +139,64 @@ def test_snapshot_is_not_rewritten_when_only_timestamps_change(tmp_path):
     feed["F"]["teams"][0]["categories"][0]["values"] = [5.5]   # a real change
     espn.snapshot(2026, tmp_path, 1, reg(), cfg, get=get)
     assert json.loads(path.read_text())["teams"][0]["fpi"] == 5.5
+
+
+def test_sp_table_skips_a_few_unknown_names_and_normalize_fills_them_from_cfbd(tmp_path):
+    # 2026: one new abbreviation ("N. Mex. St.") used to throw away the whole table.
+    rows = [ROWS[0], ["2. Kan. Stte (3-1)", "13.8", "30.0 (40)"], ROWS[2]]
+    out = espn.parse_sp(article(rows), reg(), OVERRIDES)
+    assert out["skipped"] == ["Kan. Stte"] and {t["id"] for t in out["teams"]} == {2, 3}
+
+    wdir = tmp_path / "2026" / "week_1"
+    wdir.mkdir(parents=True)
+    (wdir / "espn_sp.json").write_text(json.dumps(out))
+    (wdir / "sp.json").write_text(json.dumps([{"team": "Kansas State", "rating": 12.0},
+                                              {"team": "Ohio State", "rating": 1.0}]))
+    (wdir / "games.json").write_text("[]")
+    week = build_week(tmp_path / "2026", 1, reg(), CFG)
+    assert week["ratings"]["sp"] == {"1": 12.0, "2": -11.5, "3": 30.3}     # ESPN where it has the team
+    assert week["origins"]["sp"] == "espn" and week["sp_skipped"] == ["Kan. Stte"]
+
+
+def test_sp_table_rejected_when_too_many_names_are_unknown(monkeypatch):
+    monkeypatch.setattr(espn, "MAX_SP_SKIPPED", 1)
+    rows = [ROWS[0], ["2. Kan. Stte (3-1)", "13.8", "x"], ["3. Kenn. Stte (1-3)", "-11.5", "x"]]
+    with pytest.raises(ValueError, match="unknown names"):
+        espn.parse_sp(article(rows), reg(), OVERRIDES)
+
+
+def test_2026_sp_abbreviations_match():
+    teams = TEAMS + [{"id": 55, "school": "Jacksonville State"}, {"id": 166, "school": "New Mexico State"},
+                     {"id": 167, "school": "New Mexico"}]
+    from pathlib import Path
+    r = TeamRegistry.from_files(teams, Path(__file__).parent.parent / "config/team_aliases.yaml")
+    assert r.match("J'ville St.") == 55 and r.match("N. Mex. St.") == 166
+
+
+def game(note, *ids):
+    return {"competitions": [{"notes": [{"headline": note}],
+                              "competitors": [{"team": {"id": str(i)}} for i in ids]}]}
+
+
+def test_playoff_field_read_from_postseason_schedule():
+    data = {"events": [game("College Football Playoff First Round Game", 1, 2),
+                       game("College Football Playoff Quarterfinal at the Rose Bowl", 3, -1),   # bye team vs TBD
+                       game("Las Vegas Bowl", 1, 3),
+                       game("College Football Playoff Semifinal at the Orange Bowl", -1, -1)]}
+    assert espn.parse_playoff(data, reg()) == {"teams": [1, 2, 3]}
+    with pytest.raises(ValueError, match="not announced"):
+        espn.parse_playoff({"events": [game("College Football Playoff First Round Game", -1, -1)]}, reg())
+
+
+def test_playoff_field_only_fetched_in_december_and_january(tmp_path):
+    from datetime import datetime
+    calls = []
+    def get(url, ecfg):
+        calls.append(url)
+        if url == "P":
+            return Resp({"events": [game("College Football Playoff First Round Game", 1, 2)]})
+        raise RuntimeError("down")
+    cfg = {"espn": {**CFG["espn"], "sp_article_id": {}, "postseason_url": "P"}}
+    assert "espn_playoff.json" not in espn.snapshot(2026, tmp_path, 9, reg(), cfg, get=get, today=datetime(2026, 11, 1))
+    assert "P" not in calls
+    assert "espn_playoff.json" in espn.snapshot(2026, tmp_path, 14, reg(), cfg, get=get, today=datetime(2026, 12, 7))

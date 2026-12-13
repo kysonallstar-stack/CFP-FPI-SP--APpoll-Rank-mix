@@ -42,6 +42,23 @@ def _expected_margins(proc: Path, week: int) -> dict:
     return out
 
 
+def input_problems(wd: dict, cfg: dict, season: int) -> list[str]:
+    """Inputs that should have come from ESPN but didn't, in plain words.
+    The notifier pings when a new one appears, so a broken reader can't go
+    unnoticed for weeks again (2026: SP+ fell back for nine weeks)."""
+    ecfg = cfg.get("espn") or {}
+    if not ecfg.get("enabled"):
+        return []
+    expected = ["fpi"] + (["sp"] if (ecfg.get("sp_article_id") or {}).get(season) else [])
+    label = {"sp": "SP+", "fpi": "FPI"}
+    out = [f"{label[k]} came from CollegeFootballData: ESPN's couldn't be read (see the Actions log)"
+           for k in expected if (wd.get("origins") or {}).get(k) == "cfbd"]
+    if wd.get("sp_skipped"):
+        out.append("SP+ names not recognized: " + ", ".join(wd["sp_skipped"])
+                   + " (add to config/team_aliases.yaml)")
+    return out
+
+
 def build(season: int, proc: Path, cfg: dict, n_sims: int, seed) -> tuple[dict, dict, dict]:
     """Returns (site data, ratings output, sim output) for the latest processed week."""
     week = _latest_week(proc)
@@ -108,6 +125,7 @@ def build(season: int, proc: Path, cfg: dict, n_sims: int, seed) -> tuple[dict, 
         "selection_poll": ratings["selection_poll_source"],
         "metric_sources": ratings["metric_sources"], "history_sources": history_sources,
         "missing": wd["missing"], "stale": wd.get("stale", {}),
+        "input_problems": input_problems(wd, cfg, season),
         "sims": sim["sims"], "settings": sim["settings"],
         "teams": teams,
         "disagree": {

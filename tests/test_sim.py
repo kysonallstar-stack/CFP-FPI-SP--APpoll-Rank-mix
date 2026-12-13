@@ -151,3 +151,27 @@ def test_flex_week_placeholders_only_for_open_teams():
     placeholders = [x for x in season.games if x.get("placeholder")]
     assert [x["home_id"] for x in placeholders] == [3]           # teams 1 and 2 already play in week 3
     assert season.g_away[-1] == FLEX
+
+
+def test_selection_day_never_breaks_unranked_ties_alphabetically():
+    """2026: no Group of 6 team made the final Top 25. The G6 bid went to the
+    alphabetically first G6 team (Air Force) instead of the one the committee
+    picked (Boise State)."""
+    from src.sim import final_field
+    p4 = ["SEC", "Big Ten", "Big 12", "ACC"]
+    teams = [{"id": 1, "name": "Aardvark", "conference": "Mountain West"},      # first alphabetically, weak
+             {"id": 2, "name": "Boise-like", "conference": "Mountain West"}]  # champion, strong
+    teams += [{"id": 10 + i, "name": f"P{i:02d}", "conference": p4[i % 4]} for i in range(20)]
+    titles = [{"notes": f"{c} Championship", "home_fbs": True, "away_fbs": True, "week": 14,
+               "home_id": 10 + i, "away_id": 14 + i, "home_points": 30, "away_points": 20} for i, c in enumerate(p4)]
+    titles.append({"notes": "Mountain West Championship", "home_fbs": True, "away_fbs": True, "week": 14,
+                   "home_id": 2, "away_id": 1, "home_points": 28, "away_points": 17})
+    wd = {"teams": teams, "games_completed": titles, "games_remaining": [], "sources": {"cfp": 14},
+          "polls": {"cfp": [{"id": 10 + i, "rank": i + 1} for i in range(20)]}}
+    cfg = {"playoff": {**PCFG, "group6": ["Mountain West"], "notre_dame_id": 87}}
+
+    f = final_field(wd, cfg, tiebreak={1: -5.0, 2: 12.0})
+    assert 2 in [s["id"] for s in f["seeds"]] and 1 not in [s["id"] for s in f["seeds"]]
+    # The announced bracket wins over our own score.
+    f = final_field({**wd, "playoff_field": [1] + [10 + i for i in range(11)]}, cfg, tiebreak={1: -5.0, 2: 12.0})
+    assert 1 in [s["id"] for s in f["seeds"]]

@@ -17,7 +17,8 @@ parse) we log a warning, write nothing, and the pipeline uses CFBD's numbers.
 Three requests per run.
 
 Snapshots go in the latest week's folder next to CFBD's:
-  espn_sp.json, espn_fpi.json, espn_polls.json
+  espn_sp.json, espn_fpi.json, espn_polls.json, and in December/January
+  espn_playoff.json (the announced playoff teams, from the postseason schedule)
 """
 import html
 import json
@@ -44,30 +45,45 @@ def _get(url: str, ecfg: dict) -> requests.Response:
     return resp
 
 
+MAX_SP_SKIPPED = 3   # unknown names tolerated in the SP+ table (those teams use CFBD's SP+)
+
+
 def parse_sp(article: dict, reg: TeamRegistry, overrides: dict) -> dict:
     """SP+ ratings from the article's first table whose columns start Team, Rating.
-    Raises ValueError unless every FBS team appears exactly once -- a partial or
-    mis-matched table is worse than none."""
+
+    A name that lands on a team already taken means the matching is wrong, so
+    the whole table is refused. A name we simply don't recognize (a new
+    abbreviation like "N. Mex. St.") is skipped and listed under "skipped", up
+    to MAX_SP_SKIPPED of them: in 2026 one unknown name threw away the other
+    137 rows for nine weeks. More unknowns than that, or FBS teams missing for
+    any other reason, and the table is refused."""
     head = article["headlines"][0]
     table = next((m["json"] for m in head.get("inlines", [])
                   if m.get("moduleType") == "table" and m.get("json", {}).get("header", [])[:2] == ["Team", "Rating"]), None)
     if table is None:
         raise ValueError("SP+ article has no Team/Rating table")
-    teams, seen = [], set()
+    teams, seen, skipped = [], set(), []
     for row in table["body"]:
         m = SP_TEAM.match(html.unescape(row[0]).strip())
         if not m:
             raise ValueError(f"SP+ table: can't read row {row[0]!r}")
         rank, name, wins, losses = m.groups()
         tid = reg.match(overrides.get(name, name), source="espn_sp")
-        if tid is None or tid in seen:
-            raise ValueError(f"SP+ table: can't place {name!r} ({'duplicate' if tid in seen else 'unknown team'})")
+        if tid in seen:
+            raise ValueError(f"SP+ table: can't place {name!r} (duplicate)")
+        if tid is None:
+            skipped.append(name)
+            continue
         seen.add(tid)
         teams.append({"id": tid, "rank": int(rank), "rating": float(row[1]), "wins": int(wins), "losses": int(losses)})
     missing = set(reg.by_id) - seen
-    if missing or not teams:
-        raise ValueError(f"SP+ table: {len(teams)} teams parsed, missing {sorted(reg.name(t) for t in missing)[:5]}")
-    return {"modified": head.get("lastModified"), "teams": teams}
+    if not teams or len(skipped) > MAX_SP_SKIPPED or len(missing) > len(skipped):
+        raise ValueError(f"SP+ table: {len(teams)} teams parsed, unknown names {skipped[:5]}, "
+                         f"missing {sorted(reg.name(t) for t in missing)[:5]}")
+    if skipped:
+        log.warning("SP+ table: unknown names %s skipped (their SP+ comes from CFBD); "
+                    "add them to config/team_aliases.yaml", skipped)
+    return {"modified": head.get("lastModified"), "teams": teams, "skipped": skipped}
 
 
 def parse_fpi(data: dict, reg: TeamRegistry) -> dict:
@@ -107,7 +123,29 @@ def parse_polls(data: dict, reg: TeamRegistry) -> dict:
     return out
 
 
-def snapshot(season: int, raw_root: Path, latest_week: int, reg: TeamRegistry, cfg: dict, get=_get) -> list[str]:
+PLAYOFF_GAME = re.compile(r"College Football Playoff (First Round|Quarterfinal)")
+
+
+def parse_playoff(data: dict, reg: TeamRegistry) -> dict:
+    """The announced playoff teams, from ESPN's postseason schedule: everyone in a
+    first-round game plus the bye teams already placed in a quarterfinal. Raises
+    ValueError until the bracket is out (games listed with TBD teams)."""
+    teams = set()
+    for e in data.get("events", []):
+        comp = e["competitions"][0]
+        if not any(PLAYOFF_GAME.search(n.get("headline") or "") for n in comp.get("notes", [])):
+            continue
+        for c in comp["competitors"]:
+            tid = c.get("team", {}).get("id")
+            if tid and str(tid).isdigit() and reg.is_fbs(int(tid)):
+                teams.add(int(tid))
+    if not teams:
+        raise ValueError("playoff field not announced yet")
+    return {"teams": sorted(teams)}
+
+
+def snapshot(season: int, raw_root: Path, latest_week: int, reg: TeamRegistry, cfg: dict, get=_get,
+             today=None) -> list[str]:
     """Fetch what ESPN has now into the latest week's folder. Returns the names saved."""
     ecfg = cfg["espn"]
     wdir = raw_root / str(season) / f"week_{latest_week}"
@@ -148,4 +186,12 @@ def snapshot(season: int, raw_root: Path, latest_week: int, reg: TeamRegistry, c
         log.warning("No ESPN SP+ article configured for %s (config espn.sp_article_id); using CFBD's SP+.", season)
     save("espn_fpi.json", lambda: parse_fpi(get(ecfg["fpi_url"], ecfg).json(), reg))
     save("espn_polls.json", polls)
+    # The bracket is announced on Selection Day (early December).
+    if ecfg.get("postseason_url") and (today or datetime.now(timezone.utc)).month in (12, 1):
+        try:
+            field = parse_playoff(get(ecfg["postseason_url"], ecfg).json(), reg)
+        except ValueError as e:
+            log.info("ESPN playoff field: %s", e)
+        else:
+            save("espn_playoff.json", lambda: field)
     return saved

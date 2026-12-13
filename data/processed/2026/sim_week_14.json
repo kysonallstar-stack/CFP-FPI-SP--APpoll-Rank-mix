@@ -183,19 +183,19 @@
    "expected_regular_season_wins": 10.0
   },
   {
-   "id": 2005,
-   "team": "Air Force",
-   "conference": "Mountain West",
-   "rank": 61,
-   "rating": 2.1,
-   "wins": 9,
-   "losses": 3,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
+   "id": 68,
+   "team": "Boise State",
+   "conference": "Pac-12",
+   "rank": 24,
+   "rating": 12.5,
+   "wins": 11,
+   "losses": 2,
+   "p_title_game": 1.0,
+   "p_win_conference": 1.0,
    "p_playoff": 1.0,
    "p_bye": 0.0,
-   "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
+   "expected_wins": 11.0,
+   "expected_regular_season_wins": 11.0
   },
   {
    "id": 333,
@@ -376,21 +376,6 @@
    "p_bye": 0.0,
    "expected_wins": 8.0,
    "expected_regular_season_wins": 8.0
-  },
-  {
-   "id": 68,
-   "team": "Boise State",
-   "conference": "Pac-12",
-   "rank": 24,
-   "rating": 12.5,
-   "wins": 11,
-   "losses": 2,
-   "p_title_game": 1.0,
-   "p_win_conference": 1.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 11.0,
-   "expected_regular_season_wins": 11.0
   },
   {
    "id": 2,
@@ -931,6 +916,21 @@
    "p_bye": 0.0,
    "expected_wins": 6.0,
    "expected_regular_season_wins": 6.0
+  },
+  {
+   "id": 2005,
+   "team": "Air Force",
+   "conference": "Mountain West",
+   "rank": 61,
+   "rating": 2.1,
+   "wins": 9,
+   "losses": 3,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 9.0,
+   "expected_regular_season_wins": 9.0
   },
   {
    "id": 309,
@@ -2251,17 +2251,17 @@
    },
    {
     "seed": 12,
-    "id": 2005,
-    "team": "Air Force",
+    "id": 68,
+    "team": "Boise State",
     "cfp_rank": null,
-    "champion": false,
+    "champion": true,
     "bye": false
    }
   ],
   "first_round": [
    [
     "Texas",
-    "Air Force",
+    "Boise State",
     5,
     12
    ],
@@ -2302,7 +2302,7 @@
    ],
    [
     "Wake Forest",
-    "Texas/Air Force",
+    "Texas/Boise State",
     4
    ]
   ]
