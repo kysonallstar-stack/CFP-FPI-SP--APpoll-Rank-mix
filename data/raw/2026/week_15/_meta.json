@@ -1,0 +1,10 @@
+{
+ "season": 2026,
+ "week": 15,
+ "fetched_at": "2026-12-14T08:59:35+00:00",
+ "complete": true,
+ "missing": [
+  "SP+/FPI (no weekly history available)",
+  "AP poll (not released yet; re-checked every run)"
+ ]
+}
