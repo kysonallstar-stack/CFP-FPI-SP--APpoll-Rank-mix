@@ -1,0 +1,58 @@
+# Download season-level CFBD history (games, lines, ratings, efficiency,
+# returning production, recruiting, portal) into data/history/ and commit it.
+# Run by hand from the Actions tab. Files already downloaded are skipped, so
+# re-running after a failure only fetches what's missing.
+name: Download history
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First season
+        default: "2014"
+      end:
+        description: Last season
+        default: "2026"
+      refresh:
+        description: Seasons to download again, space-separated (e.g. 2026 after the bowls)
+        default: ""
+
+concurrency:
+  group: weekly-update      # never commit at the same time as the weekly update
+  cancel-in-progress: false
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          REFRESH: ${{ inputs.refresh }}
+        # Inputs go through env vars, not pasted into the script.
+        run: python -m src.history --start "$START" --end "$END" ${REFRESH:+--refresh $REFRESH}
+      - name: Commit
+        env:
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/history
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Download CFBD history $START-$END"
+            git pull --rebase
+            git push
+          fi
