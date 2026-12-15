@@ -411,31 +411,44 @@ const logo = (t) => (t && t.logo
   ? `<img class="logo" src="${esc(t.logo)}" alt="" width="22" height="22" loading="lazy" onerror="this.remove()">` : "");
 
 // Render a 12-team bracket into `el`. seeds: team ids in seed order.
+// The table is the real answer (every path counted); the matchup cards below it
+// only show the single most likely path, so their percentages are head-to-head.
 function renderBracket(el, seeds, { title, note }) {
   const params = { k: state.data.settings.margin_scale || 1, sigma: state.data.settings.sigma, hfa: state.data.settings.hfa };
   const b = CFBSim.bracket(seeds, (id) => state.byId.get(id).rating, params);
-  const odds = new Map(b.titleOdds);
   const row = (id, seed, p, win) => {
     const t = state.byId.get(id);
     return `<a class="brow${win ? " fav" : ""}" href="#team/${id}"><span class="bseed">${seed}</span>${logo(t)}
       <span class="bname">${esc(t.name)}</span><span class="bp">${pct(p)}</span></a>`;
   };
-  const game = (g) => `<div class="bgame">${row(g.a, g.seedA, g.pA, g.winner === g.a)}${row(g.b, g.seedB, 1 - g.pA, g.winner === g.b)}</div>`;
+  // An upset pick: we favor the team with the worse seed.
+  const upset = (g) => (g.winner === g.a ? g.seedA > g.seedB : g.seedB > g.seedA);
+  const game = (g) => `<div class="bgame">${row(g.a, g.seedA, g.pA, g.winner === g.a)}${row(g.b, g.seedB, 1 - g.pA, g.winner === g.b)}
+    ${upset(g) ? `<div class="bflag">We favor the lower seed</div>` : ""}</div>`;
+  const cell = (p) => `<td class="num${p >= 0.5 ? " pct-hi" : ""}">${p >= 0.9995 ? "✓" : pct(p)}</td>`;
+  const [r1, ...later] = b.rounds;
   el.innerHTML = `
     <h2>${esc(title)}</h2>
     <p class="note">${note}</p>
-    <h3>First-round byes</h3>
-    <div class="bgame byes">${b.byes.map((id, i) => row(id, i + 1, odds.get(id), false)).join("")}</div>
-    <p class="note">Percentages next to the bye teams are their chances to win the title.</p>
-    ${b.rounds.map((r) => `<h3>${r.name}</h3>
-      <p class="note">${r.name === "First round" ? "At the higher seed's stadium." : "Neutral site."}
-        ${r.name === "First round" ? "" : "Showing the most likely matchup."}</p>
-      <div class="bround">${r.games.map(game).join("")}</div>`).join("")}
-    <h3>Title odds within this bracket</h3>
-    <ol class="dlist">${b.titleOdds.map(([id, p]) => {
-      const t = state.byId.get(id);
-      return `<li data-id="${id}"><span>${logo(t)} <b>${esc(t.name)}</b></span><span class="ranks">${pct(p)}</span></li>`;
-    }).join("")}</ol>`;
+    <h3>Chance to reach each round</h3>
+    <div class="table-scroll wi-table"><table class="btable">
+      <thead><tr><th class="num" title="Seed">#</th><th class="team-col">Team</th><th class="num" title="Quarterfinals">QF</th>
+        <th class="num" title="Semifinals">Semis</th><th class="num">Final</th><th class="num">Title</th></tr></thead>
+      <tbody>${seeds.map((id, i) => {
+        const t = state.byId.get(id), a = b.advance.get(id);
+        return `<tr data-id="${id}"><td class="num dim">${i + 1}</td>
+          <td class="team-col"><div class="teamcell">${logo(t)}<span class="tname">${esc(t.name)}</span></div></td>
+          ${a.map(cell).join("")}</tr>`;
+      }).join("")}</tbody></table></div>
+    <p class="note">Every possible path counts: a team's title chance includes every opponent it might face,
+      weighted by how likely each one is to get there. Seeds 1–4 have byes into the quarterfinals.</p>
+    <h3>${r1.name}</h3>
+    <p class="note">At the higher seed's stadium. Percentages are each team's chance to win the game.</p>
+    <div class="bround">${r1.games.map(game).join("")}</div>
+    <h3>Most likely path</h3>
+    <p class="note">The single most likely team from each side, round by round (neutral sites). Percentages are
+      the chance to win <em>if</em> that matchup happens, so they don't multiply into the table above.</p>
+    ${later.map((r) => `<h3 class="bsub">${r.name}</h3><div class="bround">${r.games.map(game).join("")}</div>`).join("")}`;
 }
 
 function projectedSeeds(score, pConf) {

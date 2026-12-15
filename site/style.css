@@ -217,7 +217,13 @@ tbody tr:hover td, tbody tr:focus-within td { background: var(--accent-soft); }
 .brow.fav .bp { color: var(--text); }
 .logo { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; }
 .dlist .logo { width: 18px; height: 18px; margin-right: 4px; }
-.byes .bseed { color: var(--accent); }
+.bflag { padding: 4px 12px 6px; font-size: 12px; color: var(--accent); border-top: 1px solid var(--line); }
+.bsub { font-size: 14px; color: var(--muted); margin: 12px 0 6px; }
+.btable .teamcell .logo { width: 18px; height: 18px; }
+.btable .team-col { min-width: 0; }
+.btable { font-size: 13px; }
+.btable th, .btable td { padding-left: 4px; padding-right: 4px; }
+.btable .tname { overflow: hidden; text-overflow: ellipsis; max-width: 9.5em; display: inline-block; vertical-align: middle; }
 
 /* Week-over-week change */
 .trend { margin: 4px 0 8px; font-size: 14px; }

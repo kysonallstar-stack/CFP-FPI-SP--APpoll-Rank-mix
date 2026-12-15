@@ -237,8 +237,10 @@
    * the predictive rating; params {k, sigma, hfa}. First round is at the higher
    * seed; later rounds are neutral. No re-seeding: 1 vs 8/9, 2 vs 7/10, 3 vs
    * 6/11, 4 vs 5/12; semifinals pair the 1/4 side and the 2/3 side.
-   * Returns rounds with each game's favorite, plus exact title odds per team
-   * (probabilities pushed through the bracket, no simulation needed).
+   * Returns rounds with each game's most likely matchup, plus each team's exact
+   * chance to reach every round (probabilities pushed through every possible
+   * path, no simulation needed): advance[id] = [quarterfinal, semifinal,
+   * final, title]. titleOdds is the last column, sorted.
    */
   function bracket(seeds, rating, params) {
     const seedOf = new Map(seeds.map((id, i) => [id, i + 1]));
@@ -266,7 +268,14 @@
     const qf = [[1, r1[3]], [2, r1[2]], [3, r1[1]], [4, r1[0]]].map(([s, g]) => game(one(s), w(g), false, `${s} vs ${g.label} winner`));
     const sf = [game(w(qf[0]), w(qf[3]), false, "1/4 side"), game(w(qf[1]), w(qf[2]), false, "2/3 side")];
     const fin = game(w(sf[0]), w(sf[1]), false, "Championship");
+    const advance = new Map(seeds.map((id) => [id, [0, 0, 0, 0]]));
+    const add = (dists, col) => { for (const d of dists) for (const [id, q] of d) advance.get(id)[col] += q; };
+    add([...seeds.slice(0, 4).map((id) => new Map([[id, 1]])), ...r1.map(w)], 0);
+    add(qf.map(w), 1);
+    add(sf.map(w), 2);
+    add([fin.dist], 3);
     return {
+      advance,
       byes: seeds.slice(0, 4),
       rounds: [{ name: "First round", games: r1 }, { name: "Quarterfinals", games: qf },
                { name: "Semifinals", games: sf }, { name: "Championship", games: [fin] }],
