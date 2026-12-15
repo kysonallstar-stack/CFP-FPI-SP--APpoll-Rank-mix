@@ -18,6 +18,11 @@ on:
     - cron: "17 10 * * 1,3"
       timezone: "America/Denver"
   workflow_dispatch:        # "Run workflow" button on the Actions tab
+    inputs:
+      deploy:
+        description: "Deploy the site even if no new data came in (e.g. after a failed deploy)"
+        type: boolean
+        default: false
   push:                     # redeploy (without refetching) when the page code changes
     branches: [main]
     paths: ["site/**", ".github/workflows/update.yml"]
@@ -66,8 +71,9 @@ jobs:
 
   deploy:
     needs: update
-    # Deploy when the update brought new data, or on its own for page-code pushes.
-    if: always() && ((needs.update.result == 'success' && needs.update.outputs.changed == 'true') || needs.update.result == 'skipped')
+    # Deploy when the update brought new data, on its own for page-code pushes,
+    # or when a manual run asks for it.
+    if: always() && ((needs.update.result == 'success' && (needs.update.outputs.changed == 'true' || inputs.deploy)) || needs.update.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: read
