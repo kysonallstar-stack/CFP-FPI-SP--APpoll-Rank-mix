@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#002e5d">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="CFB Blend">
-  <meta name="description" content="College football rankings blending SP+, FPI and the AP poll, with playoff odds from 10,000 simulated seasons.">
+  <meta name="description" content="College football projections: our own preseason-to-postseason team ratings, game predictions, who should make the playoff, and playoff odds from 10,000 simulated seasons.">
   <title>CFB Blend</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.png">
@@ -17,15 +17,15 @@
 <body>
   <header class="top">
     <div class="wrap">
-      <h1><a href="#rankings">CFB Blend</a></h1>
+      <h1><a href="#games">CFB Blend</a></h1>
       <p class="sub" id="subtitle">Loading…</p>
     </div>
     <nav class="tabs wrap" aria-label="Sections">
-      <a href="#rankings" data-tab="rankings">Rankings</a>
       <a href="#games" data-tab="games">This week</a>
-      <a href="#bracket" data-tab="bracket">Bracket</a>
+      <a href="#rankings" data-tab="rankings">Rankings</a>
+      <a href="#playoff" data-tab="playoff">Playoff</a>
+      <a href="#surprises" data-tab="surprises">Surprises</a>
       <a href="#whatif" data-tab="whatif">What if</a>
-      <a href="#disagree" data-tab="disagree">Disagree</a>
       <a href="#about" data-tab="about">About</a>
     </nav>
   </header>
@@ -41,27 +41,31 @@
         <table id="rank-table">
           <thead><tr>
             <th data-sort="rank" class="num">#</th>
-            <th data-sort="d_rank" class="num" title="Places moved in the blend ranking since last week">±</th>
+            <th data-sort="d_rank" class="num" title="Places moved since last week">±</th>
             <th data-sort="name" class="team-col">Team</th>
+            <th data-sort="rating" class="num" title="Rating: points better than an average FBS team on a neutral field">Rtg</th>
+            <th data-sort="rr_lo" class="num" title="Likely rank: where they'd rank 80% of the time, given how uncertain every rating still is">Likely</th>
+            <th data-sort="best_rank" class="num" title="Best so far: rank on this season's results only, no preseason information">Best</th>
+            <th data-sort="earned_rank" class="num" title="Earned: rank by strength of record (how hard their record would be for a playoff-level team)">Earned</th>
             <th data-sort="p_playoff" class="num" title="Chance to make the 12-team playoff">CFP%</th>
-            <th data-sort="p_bye" class="num" title="Chance of a first-round bye (top-4 seed)">Bye%</th>
-            <th data-sort="p_conf" class="num" title="Chance to win the conference">Conf%</th>
-            <th data-sort="rating" class="num" title="Blended rating, points vs. an average FBS team">Rtg</th>
-            <th data-sort="d_rating" class="num" title="Change in rating (points) since last week">Rtg ±</th>
             <th data-sort="ap" class="num">AP</th>
             <th data-sort="cfp" class="num cfp-col" title="Committee ranking">CFP</th>
+            <th data-sort="xw" class="num" title="Projected final wins, with the likely range">Wins</th>
+            <th data-sort="share" class="num" title="How much of our model's rating is still the preseason projection">Pre</th>
             <th data-sort="sp" class="num">SP+</th>
             <th data-sort="fpi" class="num">FPI</th>
-            <th data-sort="xw" class="num" title="Expected wins, including a conference title game">xW</th>
           </tr></thead>
           <tbody></tbody>
         </table>
       </div>
-      <p class="note">Tap a team for its schedule and odds. Tap a column to sort.
-        <b>±</b> is places moved since last week; <b>Rtg ±</b> is the change in rating, in points.</p>
+      <p class="note">Tap a team for its schedule and odds. Tap a column to sort. <b>Likely</b>: the range of ranks
+        a team lands in 80% of the time, given how uncertain the ratings still are. <b>Best</b>: this season's
+        results only. <b>Earned</b>: strength of record. <b>Pre</b>: how much of our model's rating is still the
+        preseason projection. See <a href="#about">About</a>.</p>
     </section>
 
     <section id="view-games" class="view" hidden>
+      <div id="scorecard"></div>
       <h2 id="games-title">This week</h2>
       <div class="seg" role="group" aria-label="Sort games">
         <button type="button" data-sort="quality" aria-pressed="true">Best games</button>
@@ -73,7 +77,9 @@
       <button type="button" id="more-games" class="more" hidden></button>
     </section>
 
-    <section id="view-bracket" class="view" hidden>
+    <section id="view-playoff" class="view" hidden>
+      <div id="fields"></div>
+      <div id="odds"></div>
       <div id="bracket"></div>
     </section>
 
@@ -97,51 +103,75 @@
       </div>
     </section>
 
-    <section id="view-disagree" class="view" hidden>
-      <h2>Where humans and computers disagree</h2>
-      <p class="note" id="disagree-note"></p>
-      <div class="split">
-        <div><h3>Poll likes them more</h3><ol id="poll-higher" class="dlist"></ol></div>
-        <div><h3>Computers like them more</h3><ol id="metrics-higher" class="dlist"></ol></div>
-      </div>
+    <section id="view-surprises" class="view" hidden>
+      <div id="surprises"></div>
     </section>
 
     <section id="view-team" class="view" hidden></section>
 
     <section id="view-about" class="view prose" hidden>
       <h2>How it works</h2>
-      <p><strong>Rating.</strong> Four computer ratings are converted to z-scores and combined: ESPN's SP+ and
-        FPI (two-thirds of the weight), plus Elo and our own margin rating (one-third). The last two are
-        recalculated from every game played, so the rating reacts to last weekend even when our data source
-        is behind on SP+ and FPI. The computers are then blended with the AP poll's vote points (the
-        "humans"), including teams receiving votes outside the Top 25. The poll's weight grows from 25% in week 5 to 40% by week 12. The result is shown in
-        points, so the difference between two teams is a predicted margin before home field.</p>
-      <p><strong>Playoff selection.</strong> Once the committee releases its rankings, they replace the AP poll at a 50%
-        weight, but only for predicting who the committee picks. Game predictions keep using the AP.</p>
-      <p><strong>Odds.</strong> Every remaining game, each conference title game and the 12-team selection are simulated
+      <p>This site is a projection system, like the ones baseball sites publish: a guess at how good every team
+        is before the season, updated with every game. Then it uses those ratings to predict games, judge who
+        <em>should</em> make the playoff, and simulate the rest of the season.</p>
+
+      <h3>Our model</h3>
+      <p><strong>Preseason projection.</strong> A formula fit on 2014–2025: last season's rating (and the one
+        before), how much production returns, roster talent, recruiting, transfers in and out, and coaching
+        changes. Last season's rating is itself a noisy measurement, which pulls every projection toward
+        average, so the projections are spread back out (×<span id="about-stretch">1.4</span>).</p>
+      <p><strong>During the season</strong>, every game gives two looks at how good each team is: the final
+        margin, and play-by-play efficiency with garbage time removed. Both are adjusted for the opponent. The
+        preseason projection counts as <span id="about-prior">6</span> games' worth of evidence, so it fades as
+        real games pile up: about half preseason after 4 games, about a quarter by the end of the season.
+        The <b>Pre</b> column shows each team's share.</p>
+      <p><strong>Rating.</strong> Our model blended with ESPN's SP+ and FPI: half ours early in the season, 30% ours
+        from week 5. On 2026 games that mix predicted as well as SP+ and FPI alone. The AP poll is not part
+        of it. It's shown for comparison only, because it didn't make predictions any better. The rating is
+        in points: the difference between two teams is a predicted margin before home field.</p>
+      <p><strong>Likely rank.</strong> Every rating is uncertain, early in the season especially. The Likely column
+        shows where a team would rank 80% of the time.</p>
+
+      <h3>Who should be in?</h3>
+      <p>The committee has never said whether the playoff is for the teams that <em>earned</em> it or the
+        <em>best</em> teams. So the site shows both, next to the committee's own field:</p>
+      <ul>
+        <li><strong>Best so far:</strong> this season's results only (margins and efficiency, opponent adjusted).
+          No preseason information, no polls.</li>
+        <li><strong>Earned:</strong> strength of record. How likely a typical playoff-level team (the 12th best by
+          results) would be to do at least as well against the same schedule. The less likely, the more
+          impressive the record.</li>
+      </ul>
+      <p>Both start after week 4. Each gets a 12-team field under the real rules: conference champions (actual,
+        or the most likely so far), the best Group of 6 team, and Notre Dame's rule.</p>
+
+      <h3>Odds</h3>
+      <p>Every remaining game, each conference title game and the committee's selection are simulated
         <span id="about-sims">10,000</span> times. Home field is worth <span id="about-hfa">2.7</span> points. Each
         simulated season also draws how much better or worse each team really is than its rating, so a team's
-        results move together instead of every game being a separate coin flip.</p>
-      <p><strong>What if.</strong> The What-if tab re-runs the season in your browser with the winners you pick
-        locked in. On Selection Day the site switches from odds to the actual bracket.</p>
-      <p><strong>The committee is approximated.</strong> In each simulation it ranks teams by rating, subtracts points for
-        every loss and adds a little for conference titles. Those weights were fitted to the committee's actual
-        2024 and 2025 final rankings. The real committee weighs many things this ignores.</p>
+        results move together instead of every game being a separate coin flip. Playoff odds model the
+        <em>real</em> committee: rating, losses and conference titles, fitted to its past rankings, plus the
+        polls it watches. Before Selection Day, that's an approximation.</p>
+      <p><strong>Scorecard.</strong> Every finished game is scored with the ratings from the week before it, against
+        the Vegas closing line and the AP poll. Our formula is replayed on past weeks, using only the data
+        available each week.</p>
+
       <h3>Known weaknesses</h3>
       <ul>
-        <li><strong>Early-season priors.</strong> SP+ and FPI lean on preseason expectations for the first few weeks.</li>
-        <li><strong>Few games between conferences.</strong> Conferences are compared mostly through a handful of non-conference games.</li>
-        <li><strong>The committee model is a simple approximation</strong> (rating, losses, titles).</li>
         <li><strong>Injuries aren't modeled</strong>, including a starting quarterback going down.</li>
+        <li><strong>Few games between conferences.</strong> Conferences are compared mostly through a handful of non-conference games.</li>
+        <li><strong>Vegas is better.</strong> It misses by about half a point more per game than Vegas over 2021–2026,
+          most in the first two weeks.</li>
         <li><strong>Tiebreakers are simplified:</strong> record among the tied teams, then vs. common opponents, then rating.</li>
       </ul>
-      <p><a id="repo-link" href="https://github.com/kysonallstar-stack/CFP-FPI-SP--APpoll-Rank-mix">Code, full method and backtest results on GitHub</a></p>
+      <p><a id="repo-link" href="https://github.com/kysonallstar-stack/CFP-FPI-SP--APpoll-Rank-mix">Code, full method and test results on GitHub</a></p>
     </section>
   </main>
 
   <footer class="wrap foot">
     <p id="updated"></p>
-    <p>Data: <a href="https://collegefootballdata.com">CollegeFootballData.com</a> (games, schedule, Elo) and
+    <p>Data: <a href="https://collegefootballdata.com">CollegeFootballData.com</a> (games, play-by-play efficiency,
+      rosters, recruiting, transfers, Vegas lines) and
       <a href="https://www.espn.com/college-football/">ESPN</a> (SP+ by Bill Connelly, FPI, AP poll).
       Not affiliated with the CFP, AP or ESPN.</p>
   </footer>

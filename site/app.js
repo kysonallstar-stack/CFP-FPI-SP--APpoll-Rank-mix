@@ -1,5 +1,5 @@
 // CFB Blend front end. Loads data.json once, then renders views from the URL hash:
-// #rankings, #games, #disagree, #about, #team/<id>
+// #games (home), #rankings, #playoff, #surprises, #whatif, #about, #team/<id>
 "use strict";
 
 const state = { data: null, byId: new Map(), sort: { key: "rank", asc: true } };
@@ -27,6 +27,9 @@ function ratingTag(d) {
   if (Math.abs(d) < 0.05) return `<span class="dim">0.0</span>`;
   return `<span class="${d > 0 ? "win" : "loss"}">${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(1)}</span>`;
 }
+const range = (r) => (r ? (r[0] === r[1] ? `${r[0]}` : `${r[0]}–${r[1]}`) : "–");
+const rankOrDash = (r) => (r ? "#" + r : "–");
+const signed = (x, d = 1) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d);
 const confName = (c) => (c === "FBS Independents" ? "Independent" : c);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rec = (t) => `${t.w}-${t.l}` + (t.cw + t.cl ? ` (${t.cw}-${t.cl})` : "");
@@ -72,17 +75,18 @@ function renderRankings() {
         <span class="swatch" style="background:${esc(t.color || "")}"></span>
         <span><span class="tname">${esc(t.name)}</span><span class="trec">${rec(t)} · ${esc(confName(t.conf))}</span></span>
       </div></td>
-      <td class="num ${t.p_playoff >= 0.5 ? "pct-hi" : ""}">${pct(t.p_playoff)}</td>
-      <td class="num">${pct(t.p_bye)}</td>
-      <td class="num">${pct(t.p_conf)}</td>
       <td class="num">${t.rating.toFixed(1)}</td>
-      <td class="num">${ratingTag(t.d_rating)}</td>
+      <td class="num dim">${range(t.rr)}</td>
+      <td class="num">${dash(t.best_rank)}</td>
+      <td class="num">${dash(t.earned_rank)}</td>
+      <td class="num ${t.p_playoff >= 0.5 ? "pct-hi" : ""}">${pct(t.p_playoff)}</td>
       <td class="num ${t.ap ? "" : "dim"}">${apTag(t)}</td>
       <td class="num cfp-col" ${hasCfp ? "" : "hidden"}>${dash(t.cfp)}</td>
+      <td class="num" title="Likely ${range(t.wr)} wins">${t.xw.toFixed(1)}</td>
+      <td class="num dim">${t.share != null ? pct(t.share) : "–"}</td>
       <td class="num">${dash(t.sp)}</td>
       <td class="num">${dash(t.fpi)}</td>
-      <td class="num">${t.xw.toFixed(1)}</td>
-    </tr>`).join("") || `<tr><td colspan="13" class="dim">No teams match.</td></tr>`;
+    </tr>`).join("") || `<tr><td colspan="14" class="dim">No teams match.</td></tr>`;
 }
 
 // ---------- this week -----------------------------------------------------
@@ -148,34 +152,155 @@ function renderGames() {
     GAME_SORTS[sort].key(a) - GAME_SORTS[sort].key(b) || b.quality - a.quality);
   const shown = state.showAllGames ? games : games.slice(0, 10);
   $("#week-games").innerHTML = shown.map((g) => {
-    const tag = sort === "swing" ? `${Math.round(g.swing * 100)} pt swing`
-      : sort === "closeness" ? (g.closeness <= 0.03 ? "Toss-up"
-        : `${pct(Math.max(g.home_win_prob, 1 - g.home_win_prob))} favorite`) : "";
+    // Anything between 40% and 60% is a toss-up, whatever the sort.
+    const tag = g.closeness <= 0.1 ? "Toss-up"
+      : sort === "swing" ? `${Math.round(g.swing * 100)} pt swing`
+      : sort === "closeness" ? `${pct(Math.max(g.home_win_prob, 1 - g.home_win_prob))} favorite` : "";
     const extra = `<div class="meta">${swingText(g.swing)}${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</div>` +
       (sort === "swing" ? moversList(g) : "");
     return gameCard(g, extra);
-  }).join("") || `<p class="note">No upcoming games.</p>`;
+  }).join("") || `<p class="note">No regular-season games left.${d.final_field
+    ? ` The playoff is on: see each team's chances in the <a href="#playoff">bracket</a>.` : ""}</p>`;
 
   const more = $("#more-games");
   more.hidden = games.length <= 10;
   more.textContent = state.showAllGames ? "Show top 10" : `Show all ${games.length} games`;
 }
 
-// ---------- disagreements ---------------------------------------------------
-function renderDisagree() {
-  const d = state.data;
-  const human = d.selection_poll === "cfp" ? "CFP" : "AP";
-  $("#disagree-note").textContent =
-    `Computer rank (SP+, FPI, Elo and our margin rating combined) vs. the ${human === "CFP" ? "committee's ranking" : "AP poll"}. ` +
-    `Unranked counts as 26th, so a team the computers rank highly but the poll leaves out shows up here.`;
-  const item = (id) => {
-    const t = state.byId.get(id);
-    const h = human === "CFP" ? t.cfp : t.ap;
-    return `<li data-id="${id}"><span><b>${esc(t.name)}</b> <span class="dim">${rec(t)}</span></span>
-      <span class="ranks">Computers #${t.metrics} · ${human} ${h ? "#" + h : human === "AP" && t.ap_pts ? "receiving votes" : "unranked"}</span></li>`;
+// ---------- scorecard -------------------------------------------------------
+// Season to date: our picks vs. the Vegas closing line and the AP poll, each
+// scored on the games it had a say in.
+function renderScorecard() {
+  const c = state.data.scorecard, el = $("#scorecard");
+  if (!c || !c.total.games) { el.innerHTML = ""; return; }
+  const t = c.total, share = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "–");
+  const miss = (abs, n) => (n ? (abs / n).toFixed(1) : "–");
+  const weeks = Object.keys(c.weeks).map(Number).sort((a, b) => a - b);
+  // "Last week" = the latest week with a real slate (skips e.g. a lone Army-Navy week).
+  const lwk = weeks.slice().reverse().find((w) => c.weeks[w].games >= 10) ?? weeks[weeks.length - 1];
+  const lw = lwk != null ? c.weeks[lwk] : null;
+  const rows = weeks.slice().reverse().map((w) => {
+    const x = c.weeks[w];
+    return `<tr><td class="num">${w}</td><td class="num">${x.right}-${x.games - x.right}</td>
+      <td class="num">${x.vegas_games ? `${x.vegas_right}-${x.vegas_games - x.vegas_right}` : "–"}</td>
+      <td class="num">${x.ap_games ? `${x.model_on_ap_right}-${x.ap_right}` : "–"}</td>
+      <td class="num">${miss(x.model_on_vegas_abs, x.vegas_games)}</td><td class="num">${miss(x.vegas_abs, x.vegas_games)}</td></tr>`;
+  }).join("");
+  el.innerHTML = `
+    <h2>How we're doing</h2>
+    <div class="stats score">
+      <div class="stat"><b>${share(t.right, t.games)}</b><span>Our picks right · ${t.right}-${t.games - t.right}</span></div>
+      <div class="stat"><b>${share(t.vegas_right, t.vegas_games)}</b><span>Vegas favorites · same games</span></div>
+      <div class="stat"><b>${share(t.model_on_ap_right, t.ap_games)} / ${share(t.ap_right, t.ap_games)}</b><span>Us / AP poll · ${t.ap_games} games with a ranked team</span></div>
+      <div class="stat"><b>${miss(t.model_on_vegas_abs, t.vegas_games)} / ${miss(t.vegas_abs, t.vegas_games)}</b><span>Avg. miss in points · us / Vegas</span></div>
+    </div>
+    ${lw ? `<p class="note">Week ${lwk}: we picked ${lw.right} of ${lw.games} right${
+      lw.vegas_games ? `, Vegas ${lw.vegas_right} of ${lw.vegas_games}` : ""}.
+      FBS-vs-FBS games, each predicted with the ratings from the week before it.</p>` : ""}
+    <details class="more-box"><summary>Week by week</summary>
+      <div class="table-scroll wi-table"><table>
+        <thead><tr><th class="num">Wk</th><th class="num">Us</th><th class="num">Vegas</th>
+          <th class="num" title="Wins picked right on games with an AP-ranked team: us-AP">Us-AP</th>
+          <th class="num">Our miss</th><th class="num">Vegas miss</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <p class="note">Us and Vegas: picks right-wrong. Us-AP: winners picked right by us and by the AP poll (its
+        higher-ranked team) on games with a ranked team. Misses are average points off the final margin.</p>
+    </details>`;
+}
+
+// ---------- surprises --------------------------------------------------------
+// Two kinds: teams far from their preseason projection (our model), and teams
+// the humans (committee, else AP) rank far from our two "should" lenses.
+function renderSurprises() {
+  const d = state.data, el = $("#surprises");
+  const teams = d.teams;
+  // Teams new to FBS had no projection (they start near the bottom), so they'd always "surprise".
+  const moved = teams.filter((t) => t.mdl != null && t.pre != null && !t.new_fbs).map((t) => ({ t, dv: t.mdl - t.pre }));
+  const up = moved.slice().sort((a, b) => b.dv - a.dv).slice(0, 10);
+  const down = moved.slice().sort((a, b) => a.dv - b.dv).slice(0, 10);
+  const mrow = ({ t, dv }) => `<li data-id="${t.id}"><span>${logo(t)} <b>${esc(t.name)}</b> <span class="dim">${rec(t)}</span></span>
+    <span class="ranks">${t.pre.toFixed(1)} → ${t.mdl.toFixed(1)} <span class="${dv > 0 ? "win" : "loss"}">(${signed(dv)})</span></span></li>`;
+
+  const useCfp = teams.some((t) => t.cfp != null), human = useCfp ? "CFP" : "AP";
+  const hr = (t) => (useCfp ? t.cfp : t.ap) || 26;
+  const lens = teams.some((t) => t.earned_rank != null);
+  // Our view: average of the Earned and Best ranks (before week 4: the rating rank).
+  const ours = (t) => (lens ? (t.earned_rank + t.best_rank) / 2 : t.rank);
+  const diff = teams.filter((t) => !lens || t.earned_rank != null).map((t) => ({ t, g: ours(t) - hr(t) }));
+  const GAP = 4;          // smaller differences are noise
+  const over = diff.filter((x) => hr(x.t) <= 25 && x.g >= GAP).sort((a, b) => b.g - a.g).slice(0, 10);
+  const under = diff.filter((x) => ours(x.t) <= 25 && x.g <= -GAP).sort((a, b) => a.g - b.g).slice(0, 10);
+  const vrow = ({ t }) => `<li data-id="${t.id}"><span>${logo(t)} <b>${esc(t.name)}</b> <span class="dim">${rec(t)}</span></span>
+    <span class="ranks">${human} ${hr(t) <= 25 ? "#" + hr(t) : "unranked"} · ${lens
+      ? `Earned #${t.earned_rank} · Best #${t.best_rank}` : `Our rating #${t.rank}`}</span></li>`;
+
+  el.innerHTML = `
+    <h2>Better or worse than we projected</h2>
+    <p class="note">Our model's rating now vs. its preseason projection, in points vs. an average team. Big moves
+      are what the projection missed: a breakout, an injury, a coaching change that worked, or a schedule
+      that hid something.</p>
+    <div class="split">
+      <div><h3>Better than projected</h3><ol class="dlist">${up.map(mrow).join("")}</ol></div>
+      <div><h3>Worse than projected</h3><ol class="dlist">${down.map(mrow).join("")}</ol></div>
+    </div>
+    <h2>Overvalued and undervalued</h2>
+    <p class="note">The ${useCfp ? "committee's ranking" : "AP poll"} vs. ${lens
+      ? "our two \u201cshould\u201d views averaged: <b>Earned</b> (strength of record) and <b>Best so far</b> (results only)"
+      : "our rating (the results-only views start after week 4)"}. Unranked counts as 26th; gaps under ${GAP} places are left out.</p>
+    <div class="split">
+      <div><h3>${human} likes them more</h3><ol class="dlist">${over.map(vrow).join("") || "<li>None</li>"}</ol></div>
+      <div><h3>We like them more</h3><ol class="dlist">${under.map(vrow).join("") || "<li>None</li>"}</ol></div>
+    </div>`;
+}
+
+// ---------- playoff: who should be in ----------------------------------------
+function renderFields() {
+  const d = state.data, el = $("#fields"), f = d.fields || {};
+  const cols = [["committee", d.final_field ? "Committee" : "Committee (projected)"],
+                ["earned", "Earned"], ["best", "Best so far"]].filter(([k]) => f[k]);
+  if (!f.committee) { el.innerHTML = ""; return; }
+  const count = new Map();
+  cols.forEach(([k]) => f[k].forEach((id) => count.set(id, (count.get(id) || 0) + 1)));
+  const cell = (id) => {
+    const t = state.byId.get(id), n = count.get(id);
+    return `<td class="fcell ${n === cols.length ? "all" : n === 1 && cols.length > 1 ? "solo" : ""}">
+      <a href="#team/${id}">${logo(t)}<span>${esc(t.name)}</span></a></td>`;
   };
-  $("#poll-higher").innerHTML = d.disagree.poll_higher.map(item).join("") || "<li>None</li>";
-  $("#metrics-higher").innerHTML = d.disagree.metrics_higher.map(item).join("") || "<li>None</li>";
+  const rows = Array.from({ length: 12 }, (_, i) => `<tr><td class="num dim">${i + 1}</td>${
+    cols.map(([k]) => cell(f[k][i])).join("")}</tr>`).join("");
+  const everyone = [...count].filter(([, n]) => n === cols.length).map(([id]) => state.byId.get(id).name);
+  const debated = [...count].filter(([, n]) => n < cols.length).map(([id]) => {
+    const t = state.byId.get(id);
+    const ins = cols.filter(([k]) => f[k].includes(id)).map(([, label]) => label);
+    return `<li data-id="${id}"><span>${logo(t)} <b>${esc(t.name)}</b> <span class="dim">${rec(t)}</span></span>
+      <span class="ranks">in: ${ins.join(", ")}</span></li>`;
+  });
+  const champ = new Set(d.champions || []);
+  el.innerHTML = `
+    <h2>Who should be in?</h2>
+    <p class="note">The committee never decided whether the playoff is for the teams that <b>earned</b> it or the
+      <b>best</b> teams, so here are both next to the committee's ${d.final_field ? "field" : "likely field"}. Each
+      uses the real rules: conference champions${d.final_field ? "" : " (actual, or the most likely so far)"}, the best
+      Group of 6 team, Notre Dame in if top 12. <b>Earned</b>: strength of record. <b>Best so far</b>: this season's
+      results only. Shaded: in every field. Underlined: in only one.</p>
+    ${cols.length < 3 ? `<p class="note">Earned and Best so far start after week 4.</p>` : ""}
+    <div class="table-scroll wi-table"><table class="ftable">
+      <thead><tr><th class="num" title="Seed">#</th>${cols.map(([, label]) => `<th>${label}</th>`).join("")}</tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    ${cols.length > 1 ? `<p class="note"><b>In every field:</b> ${everyone.map(esc).join(", ") || "nobody"}.</p>
+      <h3>The debate</h3><ol class="dlist">${debated.join("") || "<li>Every view agrees.</li>"}</ol>` : ""}
+    <p class="note">Conference champions used: ${[...champ].map((id) => state.byId.get(id)?.name).filter(Boolean).map(esc).join(", ")}.</p>`;
+}
+
+function renderOdds() {
+  const d = state.data, el = $("#odds");
+  if (d.final_field) { el.innerHTML = ""; return; }
+  const top = d.teams.filter((t) => t.p_playoff >= 0.005).sort((a, b) => b.p_playoff - a.p_playoff).slice(0, 25);
+  el.innerHTML = `<h2>Playoff odds</h2>
+    <p class="note">Chance to be in the committee's actual field, from ${d.sims.toLocaleString()} simulated seasons.
+      This one predicts the committee, rules and habits included.</p>
+    <ol class="dlist">${top.map((t) => `<li data-id="${t.id}"><span>${logo(t)} <b>${esc(t.name)}</b> <span class="dim">${rec(t)}</span></span>
+      <span class="ranks">${pct(t.p_playoff)} · bye ${pct(t.p_bye)} · conf ${pct(t.p_conf)}</span></li>`).join("")}</ol>`;
 }
 
 // ---------- team detail ---------------------------------------------------
@@ -212,6 +337,21 @@ function renderTeam(id) {
       <span class="res">${res}</span></li>`;
   }).join("");
   const cfp = t.cfp ? `<div class="stat"><b>#${t.cfp}</b><span>CFP</span></div>` : "";
+  const mdlRank = t.mdl != null ? 1 + state.data.teams.filter((x) => x.mdl != null && x.mdl > t.mdl).length : null;
+  const model = t.mdl == null ? "" : `
+    <h3>Our projection</h3>
+    <div class="stats">
+      <div class="stat"><b>${t.pre.toFixed(1)}</b><span>Preseason projection</span></div>
+      <div class="stat"><b>${t.mdl.toFixed(1)}</b><span>Now · ${signed(t.mdl - t.pre)}</span></div>
+      <div class="stat"><b>${pct(t.share)}</b><span>Still preseason</span></div>
+      <div class="stat"><b>±${(1.28 * t.sd).toFixed(1)}</b><span>Uncertainty (80%)</span></div>
+      <div class="stat"><b>${range(t.rr)}</b><span>Likely rank</span></div>
+      <div class="stat"><b>${t.xw.toFixed(1)}</b><span>Wins · likely ${range(t.wr)}</span></div>
+    </div>
+    <p class="note">Ratings are points vs. an average FBS team on a neutral field. The preseason projection counts
+      as ${state.data.model ? state.data.model.prior_games : 6} games' worth of evidence and fades as real games come in.
+      ${t.earned_rank ? `<b>Earned #${t.earned_rank}:</b> a typical playoff-level team would win about ${t.bench_w} games
+      against this exact schedule, and would match or beat ${esc(t.name)}'s ${t.w}-${t.l} ${pct(t.sor)} of the time.` : ""}</p>`;
   el.innerHTML = `
     <a class="back" href="#rankings">← Rankings</a>
     <div class="team-head" style="border-left-color:${esc(t.color || "")}">
@@ -223,19 +363,18 @@ function renderTeam(id) {
       <div class="stat"><b>${pct(t.p_bye)}</b><span>Bye</span></div>
       <div class="stat"><b>${pct(t.p_conf)}</b><span>Win conf.</span></div>
       <div class="stat"><b>${pct(t.p_title)}</b><span>Title game</span></div>
-      <div class="stat"><b>${t.xw.toFixed(1)}</b><span>Exp. wins</span></div>
-      <div class="stat"><b>#${t.sel_rank}</b><span>Committee view*</span></div>
+      <div class="stat"><b>${rankOrDash(t.earned_rank)}</b><span>Earned</span></div>
+      <div class="stat"><b>${rankOrDash(t.best_rank)}</b><span>Best so far</span></div>
     </div>
+    ${model}
     <h3>Where each source ranks them</h3>
     <div class="stats">
-      <div class="stat"><b>#${t.rank}</b><span>Blend</span></div>
+      <div class="stat"><b>#${t.rank}</b><span>Our rating</span></div>
+      <div class="stat"><b>${rankOrDash(mdlRank)}</b><span>Our model alone</span></div>
       <div class="stat"><b>${t.ap ? "#" + t.ap : t.ap_pts ? "RV" : "–"}</b><span>AP${t.ap_pts ? ` · ${Math.round(t.ap_pts)} pts` : ""}</span></div>
       ${cfp}
       <div class="stat"><b>${t.sp ? "#" + t.sp : "–"}</b><span>SP+</span></div>
       <div class="stat"><b>${t.fpi ? "#" + t.fpi : "–"}</b><span>FPI</span></div>
-      <div class="stat"><b>${t.elo ? "#" + t.elo : "–"}</b><span>Elo</span></div>
-      <div class="stat"><b>${t.srs ? "#" + t.srs : "–"}</b><span>Margin rating</span></div>
-      <div class="stat"><b>#${t.metrics}</b><span>Computers</span></div>
     </div>
     <h3>Rank and rating by week</h3>
     ${trend}
@@ -248,7 +387,7 @@ function renderTeam(id) {
     <ul class="sched">${sched}</ul>
     ${state.data.whatif && games.some((g) => g.hp == null)
       ? `<button type="button" class="more" id="win-out">What if ${esc(t.name)} wins out?</button>` : ""}
-    <p class="note">*Committee view: the rating used to model playoff selection (uses the committee's own rankings once released).</p>`;
+`;
   const btn = $("#win-out");
   if (btn) btn.addEventListener("click", () => winOut(id));
 }
@@ -358,7 +497,7 @@ function initWhatif() {
   if (!wf) {
     // Replaces #wi-bracket too: init() must not assume it exists.
     $("#wi-body").innerHTML = `<p>The playoff field is set, so there's nothing left to simulate.
-      See <a href="#bracket">the bracket</a>.</p>`;
+      See <a href="#playoff">the bracket</a>.</p>`;
     return;
   }
   $("#wi-sims").textContent = WI_SIMS.toLocaleString();
@@ -478,9 +617,10 @@ function renderBracketView() {
 
 // ---------- routing -------------------------------------------------------
 function route() {
-  const hash = location.hash.slice(1) || "rankings";
-  const [view, arg] = hash.split("/");
-  const name = ["rankings", "games", "bracket", "whatif", "disagree", "about", "team"].includes(view) ? view : "rankings";
+  const hash = location.hash.slice(1) || "games";
+  let [view, arg] = hash.split("/");
+  view = { bracket: "playoff", disagree: "surprises" }[view] || view;      // old links
+  const name = ["rankings", "games", "playoff", "surprises", "whatif", "about", "team"].includes(view) ? view : "games";
   document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== "view-" + name));
   document.querySelectorAll(".tabs a").forEach((a) =>
     a.classList.toggle("active", a.dataset.tab === name || (name === "team" && a.dataset.tab === "rankings")));
@@ -490,7 +630,7 @@ function route() {
 
 function init(data) {
   state.data = data;
-  data.teams.forEach((t) => state.byId.set(t.id, t));
+  data.teams.forEach((t) => { t.rr_lo = t.rr ? t.rr[0] : null; state.byId.set(t.id, t); });
 
   const updated = new Date(data.generated_at);
   $("#subtitle").textContent = data.final_field
@@ -504,14 +644,21 @@ function init(data) {
     (data.missing.length ? ` · missing: ${data.missing.join(", ")}` : "");
   $("#about-sims").textContent = data.sims.toLocaleString();
   $("#about-hfa").textContent = data.settings.hfa;
+  if (data.model) {
+    $("#about-stretch").textContent = data.model.stretch;
+    $("#about-prior").textContent = data.model.prior_games;
+  }
 
   const confs = [...new Set(data.teams.map((t) => t.conf))].sort();
   $("#conf").insertAdjacentHTML("beforeend", confs.map((c) => `<option value="${esc(c)}">${esc(confName(c))}</option>`).join(""));
 
   renderRankings();
+  renderScorecard();
   renderGames();
+  renderFields();
+  renderOdds();
   renderBracketView();
-  renderDisagree();
+  renderSurprises();
   initWhatif();
 
   document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
@@ -526,7 +673,7 @@ function init(data) {
   document.querySelectorAll("#rank-table th").forEach((th) => th.addEventListener("click", () => {
     const key = th.dataset.sort;
     // Rank and name sort ascending first; odds and ratings sort biggest first.
-    const ascFirst = ["rank", "name", "ap", "cfp", "sp", "fpi"].includes(key);
+    const ascFirst = ["rank", "name", "ap", "cfp", "sp", "fpi", "rr_lo", "best_rank", "earned_rank"].includes(key);
     state.sort = state.sort.key === key ? { key, asc: !state.sort.asc } : { key, asc: ascFirst };
     renderRankings();
   }));
@@ -536,8 +683,8 @@ function init(data) {
   };
   $("#rank-table tbody").addEventListener("click", openRow);
   $("#rank-table tbody").addEventListener("keydown", (e) => { if (e.key === "Enter") openRow(e); });
-  $("#view-disagree").addEventListener("click", openRow);
-  $("#bracket").addEventListener("click", openRow);
+  $("#view-surprises").addEventListener("click", openRow);
+  $("#view-playoff").addEventListener("click", openRow);
   $("#wi-bracket")?.addEventListener("click", openRow);   // gone once the field is set
 
   window.addEventListener("hashchange", route);

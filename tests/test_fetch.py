@@ -52,6 +52,10 @@ class FakeClient:
                             {"team": "Beta", "elo": 1400 - 10 * (p.get("week") or 0)}],
             "ratings/sp": self.sp if self.sp is not None else [{"team": "Alpha", "rating": 10.0}, {"team": "Beta", "rating": -3.0}],
             "ratings/fpi": [{"team": "Alpha", "fpi": 8.0}, {"team": "Beta", "fpi": -2.0}],
+            "ppa/games": [{"gameId": g["id"], "week": g["week"], "team": g["homeTeam"],
+                           "offense": {"overall": 0.2}, "defense": {"overall": 0.1}}
+                          for g in self.games if g["week"] == p.get("week") and g.get("completed")],
+            "lines": [{"id": g["id"], "lines": [{"spread": -3.5}]} for g in self.games if g["week"] == p.get("week")],
         }[endpoint]
 
 
@@ -224,3 +228,11 @@ def test_source_updates_are_logged_only_when_numbers_change(tmp_path):
     fetch_season(client, 2026, tmp_path, CFG, now=at("2026-09-11T12:00:00"))   # SP+ updated at the source
     last = json.loads(log.read_text())[-1]
     assert last["source"] == "sp" and last["seen_at"].startswith("2026-09-11") and not last["first_snapshot"]
+
+
+def test_efficiency_and_lines_are_saved_with_each_week(tmp_path):
+    client = FakeClient([game(10, 1, True, 21, 14)], {1: ap_poll(1), 2: ap_poll(2)})
+    fetch_season(client, 2026, tmp_path, CFG, now=at("2026-09-09T12:00:00"))
+    w1 = tmp_path / "2026" / "week_1"
+    assert json.loads((w1 / "ppa.json").read_text())[0]["offense"]["overall"] == 0.2
+    assert json.loads((w1 / "lines.json").read_text())[0]["lines"][0]["spread"] == -3.5

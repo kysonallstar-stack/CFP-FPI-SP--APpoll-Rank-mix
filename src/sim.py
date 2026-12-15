@@ -492,6 +492,8 @@ def run(week_data: dict, cfg: dict, n_sims: int, seed: int | None) -> dict:
             "p_bye": round(float(res["bye"][:, i].mean()), 4),
             "expected_wins": round(float(res["wins"][:, i].mean()), 2),
             "expected_regular_season_wins": round(float(res["reg_wins"][:, i].mean()), 2),
+            # Middle 80% of simulated final win totals.
+            "wins_range": [int(x) for x in np.percentile(res["wins"][:, i], [10, 90], method="nearest")],
         })
     teams.sort(key=lambda x: (-x["p_playoff"], x["rank"]))
 

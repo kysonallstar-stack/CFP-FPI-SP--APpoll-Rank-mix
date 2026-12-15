@@ -22,7 +22,7 @@
    "team": "Georgia",
    "conference": "SEC",
    "rank": 1,
-   "rating": 34.8,
+   "rating": 35.0,
    "wins": 12,
    "losses": 1,
    "p_title_game": 1.0,
@@ -30,14 +30,18 @@
    "p_playoff": 1.0,
    "p_bye": 1.0,
    "expected_wins": 12.0,
-   "expected_regular_season_wins": 12.0
+   "expected_regular_season_wins": 12.0,
+   "wins_range": [
+    12,
+    12
+   ]
   },
   {
    "id": 87,
    "team": "Notre Dame",
    "conference": "FBS Independents",
    "rank": 2,
-   "rating": 30.0,
+   "rating": 29.8,
    "wins": 11,
    "losses": 1,
    "p_title_game": 0.0,
@@ -45,14 +49,56 @@
    "p_playoff": 1.0,
    "p_bye": 1.0,
    "expected_wins": 11.0,
-   "expected_regular_season_wins": 11.0
+   "expected_regular_season_wins": 11.0,
+   "wins_range": [
+    11,
+    11
+   ]
+  },
+  {
+   "id": 2390,
+   "team": "Miami",
+   "conference": "ACC",
+   "rank": 4,
+   "rating": 25.7,
+   "wins": 11,
+   "losses": 2,
+   "p_title_game": 1.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 1.0,
+   "p_bye": 0.0,
+   "expected_wins": 11.0,
+   "expected_regular_season_wins": 11.0,
+   "wins_range": [
+    11,
+    11
+   ]
+  },
+  {
+   "id": 251,
+   "team": "Texas",
+   "conference": "SEC",
+   "rank": 5,
+   "rating": 25.6,
+   "wins": 10,
+   "losses": 3,
+   "p_title_game": 1.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 1.0,
+   "p_bye": 0.0,
+   "expected_wins": 10.0,
+   "expected_regular_season_wins": 10.0,
+   "wins_range": [
+    10,
+    10
+   ]
   },
   {
    "id": 154,
    "team": "Wake Forest",
    "conference": "ACC",
-   "rank": 3,
-   "rating": 27.2,
+   "rank": 7,
+   "rating": 23.8,
    "wins": 12,
    "losses": 1,
    "p_title_game": 1.0,
@@ -60,14 +106,56 @@
    "p_playoff": 1.0,
    "p_bye": 1.0,
    "expected_wins": 12.0,
-   "expected_regular_season_wins": 12.0
+   "expected_regular_season_wins": 12.0,
+   "wins_range": [
+    12,
+    12
+   ]
+  },
+  {
+   "id": 84,
+   "team": "Indiana",
+   "conference": "Big Ten",
+   "rank": 8,
+   "rating": 23.5,
+   "wins": 11,
+   "losses": 2,
+   "p_title_game": 1.0,
+   "p_win_conference": 1.0,
+   "p_playoff": 1.0,
+   "p_bye": 0.0,
+   "expected_wins": 11.0,
+   "expected_regular_season_wins": 11.0,
+   "wins_range": [
+    11,
+    11
+   ]
+  },
+  {
+   "id": 2633,
+   "team": "Tennessee",
+   "conference": "SEC",
+   "rank": 9,
+   "rating": 23.0,
+   "wins": 10,
+   "losses": 2,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 1.0,
+   "p_bye": 0.0,
+   "expected_wins": 10.0,
+   "expected_regular_season_wins": 10.0,
+   "wins_range": [
+    10,
+    10
+   ]
   },
   {
    "id": 254,
    "team": "Utah",
    "conference": "Big 12",
-   "rank": 4,
-   "rating": 26.8,
+   "rank": 10,
+   "rating": 22.5,
    "wins": 13,
    "losses": 0,
    "p_title_game": 1.0,
@@ -75,74 +163,18 @@
    "p_playoff": 1.0,
    "p_bye": 1.0,
    "expected_wins": 13.0,
-   "expected_regular_season_wins": 13.0
-  },
-  {
-   "id": 2390,
-   "team": "Miami",
-   "conference": "ACC",
-   "rank": 5,
-   "rating": 26.5,
-   "wins": 11,
-   "losses": 2,
-   "p_title_game": 1.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 1.0,
-   "p_bye": 0.0,
-   "expected_wins": 11.0,
-   "expected_regular_season_wins": 11.0
-  },
-  {
-   "id": 251,
-   "team": "Texas",
-   "conference": "SEC",
-   "rank": 6,
-   "rating": 26.3,
-   "wins": 10,
-   "losses": 3,
-   "p_title_game": 1.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 1.0,
-   "p_bye": 0.0,
-   "expected_wins": 10.0,
-   "expected_regular_season_wins": 10.0
-  },
-  {
-   "id": 84,
-   "team": "Indiana",
-   "conference": "Big Ten",
-   "rank": 7,
-   "rating": 24.8,
-   "wins": 11,
-   "losses": 2,
-   "p_title_game": 1.0,
-   "p_win_conference": 1.0,
-   "p_playoff": 1.0,
-   "p_bye": 0.0,
-   "expected_wins": 11.0,
-   "expected_regular_season_wins": 11.0
-  },
-  {
-   "id": 2633,
-   "team": "Tennessee",
-   "conference": "SEC",
-   "rank": 8,
-   "rating": 24.5,
-   "wins": 10,
-   "losses": 2,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 1.0,
-   "p_bye": 0.0,
-   "expected_wins": 10.0,
-   "expected_regular_season_wins": 10.0
+   "expected_regular_season_wins": 13.0,
+   "wins_range": [
+    13,
+    13
+   ]
   },
   {
    "id": 2641,
    "team": "Texas Tech",
    "conference": "Big 12",
-   "rank": 10,
-   "rating": 22.4,
+   "rank": 13,
+   "rating": 20.1,
    "wins": 11,
    "losses": 2,
    "p_title_game": 1.0,
@@ -150,14 +182,18 @@
    "p_playoff": 1.0,
    "p_bye": 0.0,
    "expected_wins": 11.0,
-   "expected_regular_season_wins": 11.0
+   "expected_regular_season_wins": 11.0,
+   "wins_range": [
+    11,
+    11
+   ]
   },
   {
    "id": 2294,
    "team": "Iowa",
    "conference": "Big Ten",
-   "rank": 11,
-   "rating": 21.8,
+   "rank": 14,
+   "rating": 19.9,
    "wins": 10,
    "losses": 2,
    "p_title_game": 0.0,
@@ -165,14 +201,18 @@
    "p_playoff": 1.0,
    "p_bye": 0.0,
    "expected_wins": 10.0,
-   "expected_regular_season_wins": 10.0
+   "expected_regular_season_wins": 10.0,
+   "wins_range": [
+    10,
+    10
+   ]
   },
   {
    "id": 252,
    "team": "BYU",
    "conference": "Big 12",
-   "rank": 12,
-   "rating": 21.1,
+   "rank": 16,
+   "rating": 19.5,
    "wins": 10,
    "losses": 2,
    "p_title_game": 0.0,
@@ -180,14 +220,18 @@
    "p_playoff": 1.0,
    "p_bye": 0.0,
    "expected_wins": 10.0,
-   "expected_regular_season_wins": 10.0
+   "expected_regular_season_wins": 10.0,
+   "wins_range": [
+    10,
+    10
+   ]
   },
   {
    "id": 68,
    "team": "Boise State",
    "conference": "Pac-12",
-   "rank": 24,
-   "rating": 12.5,
+   "rank": 31,
+   "rating": 11.4,
    "wins": 11,
    "losses": 2,
    "p_title_game": 1.0,
@@ -195,29 +239,18 @@
    "p_playoff": 1.0,
    "p_bye": 0.0,
    "expected_wins": 11.0,
-   "expected_regular_season_wins": 11.0
-  },
-  {
-   "id": 333,
-   "team": "Alabama",
-   "conference": "SEC",
-   "rank": 9,
-   "rating": 23.1,
-   "wins": 9,
-   "losses": 3,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
+   "expected_regular_season_wins": 11.0,
+   "wins_range": [
+    11,
+    11
+   ]
   },
   {
    "id": 194,
    "team": "Ohio State",
    "conference": "Big Ten",
-   "rank": 13,
-   "rating": 20.7,
+   "rank": 3,
+   "rating": 27.2,
    "wins": 8,
    "losses": 4,
    "p_title_game": 0.0,
@@ -225,74 +258,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
   },
   {
-   "id": 30,
-   "team": "USC",
-   "conference": "Big Ten",
-   "rank": 14,
-   "rating": 19.5,
-   "wins": 9,
-   "losses": 3,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
-  },
-  {
-   "id": 12,
-   "team": "Arizona",
-   "conference": "Big 12",
-   "rank": 15,
-   "rating": 17.7,
-   "wins": 9,
-   "losses": 3,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
-  },
-  {
-   "id": 2483,
-   "team": "Oregon",
-   "conference": "Big Ten",
-   "rank": 16,
-   "rating": 17.5,
-   "wins": 8,
-   "losses": 4,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
-  },
-  {
-   "id": 145,
-   "team": "Ole Miss",
+   "id": 333,
+   "team": "Alabama",
    "conference": "SEC",
-   "rank": 17,
-   "rating": 16.3,
-   "wins": 8,
-   "losses": 4,
+   "rank": 6,
+   "rating": 25.2,
+   "wins": 9,
+   "losses": 3,
    "p_title_game": 0.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
+   "expected_wins": 9.0,
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
   },
   {
    "id": 99,
    "team": "LSU",
    "conference": "SEC",
-   "rank": 18,
-   "rating": 16.2,
+   "rank": 11,
+   "rating": 22.2,
    "wins": 7,
    "losses": 5,
    "p_title_game": 0.0,
@@ -300,29 +296,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
   },
   {
-   "id": 26,
-   "team": "UCLA",
+   "id": 2483,
+   "team": "Oregon",
    "conference": "Big Ten",
-   "rank": 19,
-   "rating": 15.1,
-   "wins": 10,
-   "losses": 3,
-   "p_title_game": 1.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 10.0,
-   "expected_regular_season_wins": 10.0
-  },
-  {
-   "id": 201,
-   "team": "Oklahoma",
-   "conference": "SEC",
-   "rank": 20,
-   "rating": 14.7,
+   "rank": 12,
+   "rating": 21.7,
    "wins": 8,
    "losses": 4,
    "p_title_game": 0.0,
@@ -330,14 +315,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
   },
   {
-   "id": 248,
-   "team": "Houston",
-   "conference": "Big 12",
-   "rank": 21,
-   "rating": 14.0,
+   "id": 145,
+   "team": "Ole Miss",
+   "conference": "SEC",
+   "rank": 15,
+   "rating": 19.8,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 30,
+   "team": "USC",
+   "conference": "Big Ten",
+   "rank": 17,
+   "rating": 18.9,
    "wins": 9,
    "losses": 3,
    "p_title_game": 0.0,
@@ -345,12 +353,92 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
   },
   {
    "id": 97,
    "team": "Louisville",
    "conference": "ACC",
+   "rank": 18,
+   "rating": 17.0,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 12,
+   "team": "Arizona",
+   "conference": "Big 12",
+   "rank": 19,
+   "rating": 15.9,
+   "wins": 9,
+   "losses": 3,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 9.0,
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
+  },
+  {
+   "id": 201,
+   "team": "Oklahoma",
+   "conference": "SEC",
+   "rank": 20,
+   "rating": 15.0,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 158,
+   "team": "Nebraska",
+   "conference": "Big Ten",
+   "rank": 21,
+   "rating": 14.3,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 57,
+   "team": "Florida",
+   "conference": "SEC",
    "rank": 22,
    "rating": 13.8,
    "wins": 8,
@@ -360,59 +448,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
   },
   {
-   "id": 57,
-   "team": "Florida",
-   "conference": "SEC",
+   "id": 26,
+   "team": "UCLA",
+   "conference": "Big Ten",
    "rank": 23,
-   "rating": 12.9,
-   "wins": 8,
-   "losses": 4,
-   "p_title_game": 0.0,
+   "rating": 13.6,
+   "wins": 10,
+   "losses": 3,
+   "p_title_game": 1.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
+   "expected_wins": 10.0,
+   "expected_regular_season_wins": 10.0,
+   "wins_range": [
+    10,
+    10
+   ]
   },
   {
-   "id": 2,
-   "team": "Auburn",
+   "id": 142,
+   "team": "Missouri",
    "conference": "SEC",
-   "rank": 25,
-   "rating": 12.0,
-   "wins": 8,
-   "losses": 4,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
-  },
-  {
-   "id": 264,
-   "team": "Washington",
-   "conference": "Big Ten",
-   "rank": 26,
-   "rating": 11.9,
-   "wins": 8,
-   "losses": 4,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
-  },
-  {
-   "id": 158,
-   "team": "Nebraska",
-   "conference": "Big Ten",
-   "rank": 27,
-   "rating": 11.7,
+   "rank": 24,
+   "rating": 13.5,
    "wins": 7,
    "losses": 5,
    "p_title_game": 0.0,
@@ -420,13 +486,131 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
   },
   {
    "id": 275,
    "team": "Wisconsin",
    "conference": "Big Ten",
+   "rank": 25,
+   "rating": 13.1,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 2,
+   "team": "Auburn",
+   "conference": "SEC",
+   "rank": 26,
+   "rating": 13.0,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 77,
+   "team": "Northwestern",
+   "conference": "Big Ten",
+   "rank": 27,
+   "rating": 12.8,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 248,
+   "team": "Houston",
+   "conference": "Big 12",
    "rank": 28,
+   "rating": 12.6,
+   "wins": 9,
+   "losses": 3,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 9.0,
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
+  },
+  {
+   "id": 213,
+   "team": "Penn State",
+   "conference": "Big Ten",
+   "rank": 29,
+   "rating": 12.0,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 264,
+   "team": "Washington",
+   "conference": "Big Ten",
+   "rank": 30,
+   "rating": 11.5,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 197,
+   "team": "Oklahoma State",
+   "conference": "Big 12",
+   "rank": 32,
    "rating": 11.4,
    "wins": 8,
    "losses": 4,
@@ -435,89 +619,94 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
   },
   {
-   "id": 167,
-   "team": "New Mexico",
-   "conference": "Mountain West",
-   "rank": 29,
-   "rating": 11.1,
-   "wins": 11,
-   "losses": 2,
-   "p_title_game": 1.0,
-   "p_win_conference": 1.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 11.0,
-   "expected_regular_season_wins": 11.0
-  },
-  {
-   "id": 2335,
-   "team": "Liberty",
-   "conference": "Conference USA",
-   "rank": 30,
-   "rating": 11.1,
-   "wins": 11,
-   "losses": 2,
-   "p_title_game": 1.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 11.0,
-   "expected_regular_season_wins": 11.0
-  },
-  {
-   "id": 77,
-   "team": "Northwestern",
-   "conference": "Big Ten",
-   "rank": 31,
-   "rating": 10.9,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
-  },
-  {
-   "id": 142,
-   "team": "Missouri",
-   "conference": "SEC",
-   "rank": 32,
-   "rating": 10.7,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
-  },
-  {
-   "id": 213,
-   "team": "Penn State",
-   "conference": "Big Ten",
-   "rank": 33,
-   "rating": 10.6,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
-  },
-  {
-   "id": 197,
-   "team": "Oklahoma State",
+   "id": 239,
+   "team": "Baylor",
    "conference": "Big 12",
+   "rank": 33,
+   "rating": 10.7,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 2579,
+   "team": "South Carolina",
+   "conference": "SEC",
    "rank": 34,
    "rating": 10.4,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 245,
+   "team": "Texas A&M",
+   "conference": "SEC",
+   "rank": 35,
+   "rating": 10.0,
+   "wins": 4,
+   "losses": 8,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 4.0,
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": 150,
+   "team": "Duke",
+   "conference": "ACC",
+   "rank": 36,
+   "rating": 9.6,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 96,
+   "team": "Kentucky",
+   "conference": "SEC",
+   "rank": 37,
+   "rating": 9.3,
    "wins": 8,
    "losses": 4,
    "p_title_game": 0.0,
@@ -525,14 +714,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 2335,
+   "team": "Liberty",
+   "conference": "Conference USA",
+   "rank": 38,
+   "rating": 8.6,
+   "wins": 11,
+   "losses": 2,
+   "p_title_game": 1.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 11.0,
+   "expected_regular_season_wins": 11.0,
+   "wins_range": [
+    11,
+    11
+   ]
   },
   {
    "id": 256,
    "team": "James Madison",
    "conference": "Sun Belt",
-   "rank": 35,
-   "rating": 10.2,
+   "rank": 39,
+   "rating": 8.5,
    "wins": 9,
    "losses": 3,
    "p_title_game": 0.0,
@@ -540,101 +752,53 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
-  },
-  {
-   "id": 239,
-   "team": "Baylor",
-   "conference": "Big 12",
-   "rank": 36,
-   "rating": 9.5,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 150,
-   "team": "Duke",
-   "conference": "ACC",
-   "rank": 37,
-   "rating": 9.3,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
-  },
-  {
-   "id": 290,
-   "team": "Georgia Southern",
-   "conference": "Sun Belt",
-   "rank": 38,
-   "rating": 8.9,
-   "wins": 9,
-   "losses": 4,
-   "p_title_game": 1.0,
-   "p_win_conference": 1.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
-  },
-  {
-   "id": 96,
-   "team": "Kentucky",
-   "conference": "SEC",
-   "rank": 39,
-   "rating": 8.7,
-   "wins": 8,
-   "losses": 4,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
-  },
-  {
-   "id": 2579,
-   "team": "South Carolina",
-   "conference": "SEC",
-   "rank": 40,
-   "rating": 8.3,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 258,
-   "team": "Virginia",
-   "conference": "ACC",
-   "rank": 41,
-   "rating": 8.0,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
   },
   {
    "id": 2567,
    "team": "SMU",
+   "conference": "ACC",
+   "rank": 40,
+   "rating": 8.2,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 167,
+   "team": "New Mexico",
+   "conference": "Mountain West",
+   "rank": 41,
+   "rating": 8.1,
+   "wins": 11,
+   "losses": 2,
+   "p_title_game": 1.0,
+   "p_win_conference": 1.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 11.0,
+   "expected_regular_season_wins": 11.0,
+   "wins_range": [
+    11,
+    11
+   ]
+  },
+  {
+   "id": 258,
+   "team": "Virginia",
    "conference": "ACC",
    "rank": 42,
    "rating": 7.9,
@@ -645,59 +809,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
-  },
-  {
-   "id": 245,
-   "team": "Texas A&M",
-   "conference": "SEC",
-   "rank": 43,
-   "rating": 7.6,
-   "wins": 4,
-   "losses": 8,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
-  },
-  {
-   "id": 326,
-   "team": "Texas State",
-   "conference": "Pac-12",
-   "rank": 44,
-   "rating": 7.1,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
-  },
-  {
-   "id": 2449,
-   "team": "North Dakota State",
-   "conference": "Mountain West",
-   "rank": 45,
-   "rating": 7.1,
-   "wins": 10,
-   "losses": 3,
-   "p_title_game": 1.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 10.0,
-   "expected_regular_season_wins": 10.0
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
   },
   {
    "id": 153,
    "team": "North Carolina",
    "conference": "ACC",
-   "rank": 46,
-   "rating": 6.9,
+   "rank": 43,
+   "rating": 7.1,
    "wins": 6,
    "losses": 6,
    "p_title_game": 0.0,
@@ -705,44 +828,56 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
   },
   {
-   "id": 204,
-   "team": "Oregon State",
-   "conference": "Pac-12",
-   "rank": 47,
-   "rating": 6.8,
-   "wins": 7,
-   "losses": 5,
+   "id": 130,
+   "team": "Michigan",
+   "conference": "Big Ten",
+   "rank": 44,
+   "rating": 6.6,
+   "wins": 6,
+   "losses": 6,
    "p_title_game": 0.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
   },
   {
-   "id": 235,
-   "team": "Memphis",
-   "conference": "American Athletic",
-   "rank": 48,
-   "rating": 6.3,
-   "wins": 8,
+   "id": 290,
+   "team": "Georgia Southern",
+   "conference": "Sun Belt",
+   "rank": 45,
+   "rating": 6.5,
+   "wins": 9,
    "losses": 4,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
+   "p_title_game": 1.0,
+   "p_win_conference": 1.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
+   "expected_wins": 9.0,
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
   },
   {
    "id": 2305,
    "team": "Kansas",
    "conference": "Big 12",
-   "rank": 49,
-   "rating": 5.8,
+   "rank": 46,
+   "rating": 6.1,
    "wins": 4,
    "losses": 8,
    "p_title_game": 0.0,
@@ -750,14 +885,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
   },
   {
    "id": 356,
    "team": "Illinois",
    "conference": "Big Ten",
-   "rank": 50,
-   "rating": 5.2,
+   "rank": 47,
+   "rating": 5.9,
    "wins": 6,
    "losses": 6,
    "p_title_game": 0.0,
@@ -765,119 +904,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
   },
   {
-   "id": 2628,
-   "team": "TCU",
-   "conference": "Big 12",
-   "rank": 51,
-   "rating": 5.0,
-   "wins": 5,
-   "losses": 7,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
-  },
-  {
-   "id": 2636,
-   "team": "UTSA",
-   "conference": "American Athletic",
-   "rank": 52,
-   "rating": 4.8,
-   "wins": 11,
-   "losses": 2,
-   "p_title_game": 1.0,
-   "p_win_conference": 1.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 11.0,
-   "expected_regular_season_wins": 11.0
-  },
-  {
-   "id": 228,
-   "team": "Clemson",
-   "conference": "ACC",
-   "rank": 53,
-   "rating": 4.6,
-   "wins": 8,
-   "losses": 4,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
-  },
-  {
-   "id": 2649,
-   "team": "Toledo",
-   "conference": "Mid-American",
-   "rank": 54,
-   "rating": 4.4,
-   "wins": 11,
-   "losses": 2,
-   "p_title_game": 1.0,
-   "p_win_conference": 1.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 11.0,
-   "expected_regular_season_wins": 11.0
-  },
-  {
-   "id": 55,
-   "team": "Jacksonville State",
-   "conference": "Conference USA",
-   "rank": 55,
-   "rating": 4.2,
-   "wins": 10,
-   "losses": 3,
-   "p_title_game": 1.0,
-   "p_win_conference": 1.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 10.0,
-   "expected_regular_season_wins": 10.0
-  },
-  {
-   "id": 130,
-   "team": "Michigan",
-   "conference": "Big Ten",
-   "rank": 56,
-   "rating": 4.1,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 249,
-   "team": "North Texas",
-   "conference": "American Athletic",
-   "rank": 57,
-   "rating": 4.0,
-   "wins": 8,
-   "losses": 5,
-   "p_title_game": 1.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
-  },
-  {
-   "id": 202,
-   "team": "Tulsa",
-   "conference": "American Athletic",
-   "rank": 58,
-   "rating": 3.2,
+   "id": 326,
+   "team": "Texas State",
+   "conference": "Pac-12",
+   "rank": 48,
+   "rating": 5.8,
    "wins": 7,
    "losses": 5,
    "p_title_game": 0.0,
@@ -885,14 +923,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
   },
   {
-   "id": 52,
-   "team": "Florida State",
+   "id": 228,
+   "team": "Clemson",
    "conference": "ACC",
-   "rank": 59,
-   "rating": 2.7,
+   "rank": 49,
+   "rating": 5.4,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 2628,
+   "team": "TCU",
+   "conference": "Big 12",
+   "rank": 50,
+   "rating": 5.4,
    "wins": 5,
    "losses": 7,
    "p_title_game": 0.0,
@@ -900,13 +961,131 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
   },
   {
-   "id": 66,
-   "team": "Iowa State",
+   "id": 204,
+   "team": "Oregon State",
+   "conference": "Pac-12",
+   "rank": 51,
+   "rating": 4.9,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 52,
+   "team": "Florida State",
+   "conference": "ACC",
+   "rank": 52,
+   "rating": 4.5,
+   "wins": 5,
+   "losses": 7,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 5.0,
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": 221,
+   "team": "Pittsburgh",
+   "conference": "ACC",
+   "rank": 53,
+   "rating": 4.0,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 344,
+   "team": "Mississippi State",
+   "conference": "SEC",
+   "rank": 54,
+   "rating": 3.7,
+   "wins": 5,
+   "losses": 7,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 5.0,
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": 235,
+   "team": "Memphis",
+   "conference": "American Athletic",
+   "rank": 55,
+   "rating": 3.6,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 249,
+   "team": "North Texas",
+   "conference": "American Athletic",
+   "rank": 56,
+   "rating": 2.5,
+   "wins": 8,
+   "losses": 5,
+   "p_title_game": 1.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 9,
+   "team": "Arizona State",
    "conference": "Big 12",
-   "rank": 60,
+   "rank": 57,
    "rating": 2.3,
    "wins": 6,
    "losses": 6,
@@ -915,59 +1094,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 2005,
-   "team": "Air Force",
-   "conference": "Mountain West",
-   "rank": 61,
-   "rating": 2.1,
-   "wins": 9,
-   "losses": 3,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
-  },
-  {
-   "id": 309,
-   "team": "Louisiana",
-   "conference": "Sun Belt",
-   "rank": 62,
-   "rating": 2.0,
-   "wins": 9,
-   "losses": 3,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
-  },
-  {
-   "id": 221,
-   "team": "Pittsburgh",
-   "conference": "ACC",
-   "rank": 63,
-   "rating": 1.7,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
   },
   {
    "id": 2116,
    "team": "UCF",
    "conference": "Big 12",
-   "rank": 64,
-   "rating": 1.3,
+   "rank": 58,
+   "rating": 2.2,
    "wins": 6,
    "losses": 6,
    "p_title_game": 0.0,
@@ -975,7 +1113,220 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 66,
+   "team": "Iowa State",
+   "conference": "Big 12",
+   "rank": 59,
+   "rating": 2.2,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 2306,
+   "team": "Kansas State",
+   "conference": "Big 12",
+   "rank": 60,
+   "rating": 1.6,
+   "wins": 4,
+   "losses": 8,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 4.0,
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": 2449,
+   "team": "North Dakota State",
+   "conference": "Mountain West",
+   "rank": 61,
+   "rating": 1.5,
+   "wins": 10,
+   "losses": 3,
+   "p_title_game": 1.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 10.0,
+   "expected_regular_season_wins": 10.0,
+   "wins_range": [
+    10,
+    10
+   ]
+  },
+  {
+   "id": 202,
+   "team": "Tulsa",
+   "conference": "American Athletic",
+   "rank": 62,
+   "rating": 1.4,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 238,
+   "team": "Vanderbilt",
+   "conference": "SEC",
+   "rank": 63,
+   "rating": 1.3,
+   "wins": 4,
+   "losses": 8,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 4.0,
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": 259,
+   "team": "Virginia Tech",
+   "conference": "ACC",
+   "rank": 64,
+   "rating": 1.1,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 2636,
+   "team": "UTSA",
+   "conference": "American Athletic",
+   "rank": 65,
+   "rating": 1.0,
+   "wins": 11,
+   "losses": 2,
+   "p_title_game": 1.0,
+   "p_win_conference": 1.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 11.0,
+   "expected_regular_season_wins": 11.0,
+   "wins_range": [
+    11,
+    11
+   ]
+  },
+  {
+   "id": 2649,
+   "team": "Toledo",
+   "conference": "Mid-American",
+   "rank": 66,
+   "rating": 0.6,
+   "wins": 11,
+   "losses": 2,
+   "p_title_game": 1.0,
+   "p_win_conference": 1.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 11.0,
+   "expected_regular_season_wins": 11.0,
+   "wins_range": [
+    11,
+    11
+   ]
+  },
+  {
+   "id": 309,
+   "team": "Louisiana",
+   "conference": "Sun Belt",
+   "rank": 67,
+   "rating": 0.6,
+   "wins": 9,
+   "losses": 3,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 9.0,
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
+  },
+  {
+   "id": 135,
+   "team": "Minnesota",
+   "conference": "Big Ten",
+   "rank": 68,
+   "rating": 0.4,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 2132,
+   "team": "Cincinnati",
+   "conference": "Big 12",
+   "rank": 69,
+   "rating": 0.3,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
   },
   {
    "id": 2348,
@@ -990,14 +1341,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
   },
   {
-   "id": 344,
-   "team": "Mississippi State",
+   "id": 8,
+   "team": "Arkansas",
    "conference": "SEC",
-   "rank": 66,
-   "rating": 1.1,
+   "rank": 71,
+   "rating": 0.1,
+   "wins": 4,
+   "losses": 8,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 4.0,
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": 152,
+   "team": "NC State",
+   "conference": "ACC",
+   "rank": 72,
+   "rating": 0.1,
    "wins": 5,
    "losses": 7,
    "p_title_game": 0.0,
@@ -1206,7 +1580,159 @@
    "id": 38,
    "team": "Colorado",
    "conference": "Big 12",
+   "rank": 73,
+   "rating": -0.0,
+   "wins": 5,
+   "losses": 7,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 5.0,
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": 120,
+   "team": "Maryland",
+   "conference": "Big Ten",
+   "rank": 74,
+   "rating": -0.3,
+   "wins": 4,
+   "losses": 8,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 4.0,
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": 278,
+   "team": "Fresno State",
+   "conference": "Pac-12",
+   "rank": 75,
+   "rating": -0.7,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 55,
+   "team": "Jacksonville State",
+   "conference": "Conference USA",
+   "rank": 76,
+   "rating": -1.0,
+   "wins": 10,
+   "losses": 3,
+   "p_title_game": 1.0,
+   "p_win_conference": 1.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 10.0,
+   "expected_regular_season_wins": 10.0,
+   "wins_range": [
+    10,
+    10
+   ]
+  },
+  {
+   "id": 127,
+   "team": "Michigan State",
+   "conference": "Big Ten",
+   "rank": 77,
+   "rating": -1.0,
+   "wins": 4,
+   "losses": 8,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 4.0,
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": 2005,
+   "team": "Air Force",
+   "conference": "Mountain West",
+   "rank": 78,
+   "rating": -1.1,
+   "wins": 9,
+   "losses": 3,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 9.0,
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
+  },
+  {
+   "id": 2711,
+   "team": "Western Michigan",
+   "conference": "Mid-American",
+   "rank": 79,
+   "rating": -1.1,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 2226,
+   "team": "Florida Atlantic",
+   "conference": "American Athletic",
    "rank": 80,
+   "rating": -1.3,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": 277,
+   "team": "West Virginia",
+   "conference": "Big 12",
+   "rank": 81,
    "rating": -1.5,
    "wins": 5,
    "losses": 7,
@@ -1215,56 +1741,34 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
   },
   {
-   "id": 127,
-   "team": "Michigan State",
-   "conference": "Big Ten",
-   "rank": 81,
-   "rating": -2.0,
-   "wins": 4,
-   "losses": 8,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
-  },
-  {
-   "id": 152,
-   "team": "NC State",
-   "conference": "ACC",
+   "id": 41,
+   "team": "UConn",
+   "conference": "FBS Independents",
    "rank": 82,
    "rating": -2.2,
-   "wins": 5,
-   "losses": 7,
+   "wins": 7,
+   "losses": 5,
    "p_title_game": 0.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
   },
   {
-   "id": 135,
-   "team": "Minnesota",
-   "conference": "Big Ten",
-   "rank": 83,
-   "rating": -2.2,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 2426,
-   "team": "Navy",
+   "id": 58,
+   "team": "South Florida",
    "conference": "American Athletic",
    "rank": 84,
    "rating": -2.7,
@@ -1274,45 +1778,19 @@
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
-  },
-  {
-   "id": 277,
-   "team": "West Virginia",
-   "conference": "Big 12",
-   "rank": 85,
-   "rating": -2.7,
-   "wins": 5,
-   "losses": 7,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
-  },
-  {
-   "id": 120,
-   "team": "Maryland",
-   "conference": "Big Ten",
-   "rank": 86,
-   "rating": -3.0,
-   "wins": 4,
-   "losses": 8,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
   },
   {
    "id": 183,
    "team": "Syracuse",
    "conference": "ACC",
-   "rank": 87,
-   "rating": -4.2,
+   "rank": 84,
+   "rating": -2.6,
    "wins": 5,
    "losses": 7,
    "p_title_game": 0.0,
@@ -1320,14 +1798,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": 2439,
+   "team": "UNLV",
+   "conference": "Mountain West",
+   "rank": 85,
+   "rating": -2.7,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
   },
   {
    "id": 2509,
    "team": "Purdue",
    "conference": "Big Ten",
-   "rank": 88,
-   "rating": -4.8,
+   "rank": 86,
+   "rating": -3.0,
    "wins": 3,
    "losses": 9,
    "p_title_game": 0.0,
@@ -1335,12 +1836,54 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
   },
   {
-   "id": 193,
-   "team": "Miami (OH)",
-   "conference": "Mid-American",
+   "id": 349,
+   "team": "Army",
+   "conference": "American Athletic",
+   "rank": 87,
+   "rating": -3.3,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 2426,
+   "team": "Navy",
+   "conference": "American Athletic",
+   "rank": 88,
+   "rating": -4.7,
+   "wins": 5,
+   "losses": 7,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 5.0,
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": 21,
+   "team": "San Diego State",
+   "conference": "Pac-12",
    "rank": 89,
    "rating": -4.9,
    "wins": 8,
@@ -1349,23 +1892,31 @@
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
   },
   {
-   "id": 195,
-   "team": "Ohio",
-   "conference": "Mid-American",
+   "id": 24,
+   "team": "Stanford",
+   "conference": "ACC",
    "rank": 90,
-   "rating": -5.7,
-   "wins": 8,
-   "losses": 4,
+   "rating": -5.2,
+   "wins": 7,
+   "losses": 5,
    "p_title_game": 0.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 8.0,
-   "expected_regular_season_wins": 8.0
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
   },
   {
    "id": 328,
@@ -1380,44 +1931,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": 193,
+   "team": "Miami (OH)",
+   "conference": "Mid-American",
+   "rank": 92,
+   "rating": -5.3,
+   "wins": 8,
+   "losses": 4,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
   },
   {
    "id": 151,
    "team": "East Carolina",
    "conference": "American Athletic",
-   "rank": 92,
-   "rating": -5.9,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
-  },
-  {
-   "id": 21,
-   "team": "San Diego State",
-   "conference": "Pac-12",
    "rank": 93,
-   "rating": -6.0,
-   "wins": 6,
-   "losses": 7,
-   "p_title_game": 1.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 24,
-   "team": "Stanford",
-   "conference": "ACC",
-   "rank": 94,
-   "rating": -6.5,
+   "rating": -5.6,
    "wins": 7,
    "losses": 5,
    "p_title_game": 0.0,
@@ -1425,164 +1969,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
   },
   {
-   "id": 2084,
-   "team": "Buffalo",
+   "id": 195,
+   "team": "Ohio",
    "conference": "Mid-American",
-   "rank": 95,
-   "rating": -6.9,
-   "wins": 9,
+   "rank": 94,
+   "rating": -5.9,
+   "wins": 8,
    "losses": 4,
-   "p_title_game": 1.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0
-  },
-  {
-   "id": 2440,
-   "team": "Nevada",
-   "conference": "Mountain West",
-   "rank": 96,
-   "rating": -7.0,
-   "wins": 5,
-   "losses": 7,
    "p_title_game": 0.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
-  },
-  {
-   "id": 48,
-   "team": "Delaware",
-   "conference": "Conference USA",
-   "rank": 97,
-   "rating": -7.1,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 2751,
-   "team": "Wyoming",
-   "conference": "Mountain West",
-   "rank": 98,
-   "rating": -7.3,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
-  },
-  {
-   "id": 5,
-   "team": "UAB",
-   "conference": "American Athletic",
-   "rank": 99,
-   "rating": -7.5,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 338,
-   "team": "Kennesaw State",
-   "conference": "Conference USA",
-   "rank": 100,
-   "rating": -7.5,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 2247,
-   "team": "Georgia State",
-   "conference": "Sun Belt",
-   "rank": 101,
-   "rating": -7.6,
-   "wins": 5,
-   "losses": 7,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
-  },
-  {
-   "id": 265,
-   "team": "Washington State",
-   "conference": "Pac-12",
-   "rank": 102,
-   "rating": -8.0,
-   "wins": 3,
-   "losses": 9,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
-  },
-  {
-   "id": 103,
-   "team": "Boston College",
-   "conference": "ACC",
-   "rank": 103,
-   "rating": -8.0,
-   "wins": 5,
-   "losses": 7,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
-  },
-  {
-   "id": 6,
-   "team": "South Alabama",
-   "conference": "Sun Belt",
-   "rank": 104,
-   "rating": -8.3,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
+   "expected_wins": 8.0,
+   "expected_regular_season_wins": 8.0,
+   "wins_range": [
+    8,
+    8
+   ]
   },
   {
    "id": 59,
    "team": "Georgia Tech",
    "conference": "ACC",
-   "rank": 105,
-   "rating": -8.5,
+   "rank": 95,
+   "rating": -5.9,
    "wins": 3,
    "losses": 9,
    "p_title_game": 0.0,
@@ -1590,14 +2007,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
   },
   {
    "id": 164,
    "team": "Rutgers",
    "conference": "Big Ten",
-   "rank": 106,
-   "rating": -8.7,
+   "rank": 96,
+   "rating": -6.4,
    "wins": 3,
    "losses": 9,
    "p_title_game": 0.0,
@@ -1605,13 +2026,188 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": 103,
+   "team": "Boston College",
+   "conference": "ACC",
+   "rank": 97,
+   "rating": -7.1,
+   "wins": 5,
+   "losses": 7,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 5.0,
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": 265,
+   "team": "Washington State",
+   "conference": "Pac-12",
+   "rank": 98,
+   "rating": -7.9,
+   "wins": 3,
+   "losses": 9,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 3.0,
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": 2247,
+   "team": "Georgia State",
+   "conference": "Sun Belt",
+   "rank": 99,
+   "rating": -8.4,
+   "wins": 5,
+   "losses": 7,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 5.0,
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": 2440,
+   "team": "Nevada",
+   "conference": "Mountain West",
+   "rank": 100,
+   "rating": -8.6,
+   "wins": 5,
+   "losses": 7,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 5.0,
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": 2655,
+   "team": "Tulane",
+   "conference": "American Athletic",
+   "rank": 101,
+   "rating": -8.9,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
   },
   {
    "id": 2026,
    "team": "App State",
    "conference": "Sun Belt",
-   "rank": 107,
+   "rank": 102,
+   "rating": -8.9,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 338,
+   "team": "Kennesaw State",
+   "conference": "Conference USA",
+   "rank": 103,
+   "rating": -9.0,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 48,
+   "team": "Delaware",
+   "conference": "Conference USA",
+   "rank": 104,
+   "rating": -9.0,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 5,
+   "team": "UAB",
+   "conference": "American Athletic",
+   "rank": 105,
+   "rating": -9.1,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 6,
+   "team": "South Alabama",
+   "conference": "Sun Belt",
+   "rank": 106,
    "rating": -9.2,
    "wins": 7,
    "losses": 5,
@@ -1620,59 +2216,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
-  },
-  {
-   "id": 2655,
-   "team": "Tulane",
-   "conference": "American Athletic",
-   "rank": 108,
-   "rating": -9.3,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 2229,
-   "team": "Florida International",
-   "conference": "Conference USA",
-   "rank": 109,
-   "rating": -10.6,
-   "wins": 5,
-   "losses": 7,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
-  },
-  {
-   "id": 62,
-   "team": "Hawai'i",
-   "conference": "Mountain West",
-   "rank": 110,
-   "rating": -11.0,
-   "wins": 4,
-   "losses": 8,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
   },
   {
    "id": 25,
    "team": "California",
    "conference": "ACC",
-   "rank": 111,
-   "rating": -11.2,
+   "rank": 107,
+   "rating": -9.2,
    "wins": 4,
    "losses": 8,
    "p_title_game": 0.0,
@@ -1680,29 +2235,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
   },
   {
-   "id": 2032,
-   "team": "Arkansas State",
-   "conference": "Sun Belt",
-   "rank": 112,
-   "rating": -11.3,
-   "wins": 5,
-   "losses": 7,
-   "p_title_game": 0.0,
+   "id": 2084,
+   "team": "Buffalo",
+   "conference": "Mid-American",
+   "rank": 108,
+   "rating": -9.3,
+   "wins": 9,
+   "losses": 4,
+   "p_title_game": 1.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
+   "expected_wins": 9.0,
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
   },
   {
-   "id": 2393,
-   "team": "Middle Tennessee",
-   "conference": "Conference USA",
-   "rank": 113,
-   "rating": -11.7,
+   "id": 2751,
+   "team": "Wyoming",
+   "conference": "Mountain West",
+   "rank": 109,
+   "rating": -9.3,
    "wins": 7,
    "losses": 5,
    "p_title_game": 0.0,
@@ -1710,14 +2273,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 2032,
+   "team": "Arkansas State",
+   "conference": "Sun Belt",
+   "rank": 110,
+   "rating": -11.4,
+   "wins": 5,
+   "losses": 7,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 5.0,
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
   },
   {
    "id": 218,
    "team": "Temple",
    "conference": "American Athletic",
-   "rank": 114,
-   "rating": -11.7,
+   "rank": 111,
+   "rating": -11.5,
    "wins": 3,
    "losses": 9,
    "p_title_game": 0.0,
@@ -1725,59 +2311,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
   },
   {
-   "id": 2117,
-   "team": "Central Michigan",
-   "conference": "Mid-American",
-   "rank": 115,
-   "rating": -11.7,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
-  },
-  {
-   "id": 23,
-   "team": "San José State",
-   "conference": "Mountain West",
-   "rank": 116,
-   "rating": -12.0,
+   "id": 2229,
+   "team": "Florida International",
+   "conference": "Conference USA",
+   "rank": 112,
+   "rating": -12.3,
    "wins": 5,
-   "losses": 8,
+   "losses": 7,
    "p_title_game": 0.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
   },
   {
-   "id": 276,
-   "team": "Marshall",
-   "conference": "Sun Belt",
-   "rank": 117,
-   "rating": -12.7,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0
-  },
-  {
-   "id": 324,
-   "team": "Coastal Carolina",
-   "conference": "Sun Belt",
-   "rank": 118,
-   "rating": -13.0,
+   "id": 62,
+   "team": "Hawai'i",
+   "conference": "Mountain West",
+   "rank": 113,
+   "rating": -12.4,
    "wins": 4,
    "losses": 8,
    "p_title_game": 0.0,
@@ -1785,14 +2349,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
   },
   {
-   "id": 113,
-   "team": "Massachusetts",
+   "id": 2393,
+   "team": "Middle Tennessee",
+   "conference": "Conference USA",
+   "rank": 114,
+   "rating": -12.6,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 2117,
+   "team": "Central Michigan",
    "conference": "Mid-American",
-   "rank": 119,
-   "rating": -14.2,
+   "rank": 115,
+   "rating": -12.8,
    "wins": 6,
    "losses": 6,
    "p_title_game": 0.0,
@@ -1800,13 +2387,74 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": 276,
+   "team": "Marshall",
+   "conference": "Sun Belt",
+   "rank": 116,
+   "rating": -12.9,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": 324,
+   "team": "Coastal Carolina",
+   "conference": "Sun Belt",
+   "rank": 117,
+   "rating": -12.9,
+   "wins": 4,
+   "losses": 8,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 4.0,
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": 23,
+   "team": "San José State",
+   "conference": "Mountain West",
+   "rank": 118,
+   "rating": -13.6,
+   "wins": 5,
+   "losses": 8,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 5.0,
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
   },
   {
    "id": 98,
    "team": "Western Kentucky",
    "conference": "Conference USA",
-   "rank": 120,
+   "rank": 119,
    "rating": -14.4,
    "wins": 4,
    "losses": 8,
@@ -1815,29 +2463,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
   },
   {
-   "id": 2623,
-   "team": "Missouri State",
-   "conference": "Conference USA",
-   "rank": 121,
-   "rating": -15.4,
-   "wins": 4,
-   "losses": 8,
+   "id": 113,
+   "team": "Massachusetts",
+   "conference": "Mid-American",
+   "rank": 120,
+   "rating": -14.8,
+   "wins": 6,
+   "losses": 6,
    "p_title_game": 0.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
+   "wins_range": [
+    6,
+    6
+   ]
   },
   {
    "id": 2572,
    "team": "Southern Miss",
    "conference": "Sun Belt",
-   "rank": 122,
-   "rating": -15.8,
+   "rank": 121,
+   "rating": -15.0,
    "wins": 4,
    "losses": 8,
    "p_title_game": 0.0,
@@ -1845,14 +2501,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": 36,
+   "team": "Colorado State",
+   "conference": "Pac-12",
+   "rank": 122,
+   "rating": -15.0,
+   "wins": 3,
+   "losses": 9,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 3.0,
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
   },
   {
    "id": 242,
    "team": "Rice",
    "conference": "American Athletic",
    "rank": 123,
-   "rating": -16.3,
+   "rating": -15.7,
    "wins": 2,
    "losses": 10,
    "p_title_game": 0.0,
@@ -1860,14 +2539,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 2.0,
-   "expected_regular_season_wins": 2.0
+   "expected_regular_season_wins": 2.0,
+   "wins_range": [
+    2,
+    2
+   ]
+  },
+  {
+   "id": 295,
+   "team": "Old Dominion",
+   "conference": "Sun Belt",
+   "rank": 124,
+   "rating": -15.7,
+   "wins": 3,
+   "losses": 9,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 3.0,
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
   },
   {
    "id": 2653,
    "team": "Troy",
    "conference": "Sun Belt",
-   "rank": 124,
-   "rating": -16.8,
+   "rank": 125,
+   "rating": -16.1,
    "wins": 4,
    "losses": 8,
    "p_title_game": 0.0,
@@ -1875,44 +2577,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 4.0,
-   "expected_regular_season_wins": 4.0
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
   },
   {
-   "id": 36,
-   "team": "Colorado State",
-   "conference": "Pac-12",
-   "rank": 125,
-   "rating": -17.1,
-   "wins": 3,
-   "losses": 9,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
-  },
-  {
-   "id": 295,
-   "team": "Old Dominion",
-   "conference": "Sun Belt",
+   "id": 2623,
+   "team": "Missouri State",
+   "conference": "Conference USA",
    "rank": 126,
-   "rating": -17.3,
-   "wins": 3,
-   "losses": 9,
+   "rating": -16.7,
+   "wins": 4,
+   "losses": 8,
    "p_title_game": 0.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
+   "expected_wins": 4.0,
+   "expected_regular_season_wins": 4.0,
+   "wins_range": [
+    4,
+    4
+   ]
   },
   {
    "id": 2199,
    "team": "Eastern Michigan",
    "conference": "Mid-American",
    "rank": 127,
-   "rating": -17.6,
+   "rating": -17.5,
    "wins": 5,
    "losses": 7,
    "p_title_game": 0.0,
@@ -1920,14 +2615,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 5.0,
-   "expected_regular_season_wins": 5.0
+   "expected_regular_season_wins": 5.0,
+   "wins_range": [
+    5,
+    5
+   ]
   },
   {
    "id": 189,
    "team": "Bowling Green",
    "conference": "Mid-American",
    "rank": 128,
-   "rating": -17.7,
+   "rating": -18.5,
    "wins": 3,
    "losses": 9,
    "p_title_game": 0.0,
@@ -1935,14 +2634,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
   },
   {
    "id": 166,
    "team": "New Mexico State",
    "conference": "Conference USA",
    "rank": 129,
-   "rating": -17.8,
+   "rating": -18.7,
    "wins": 3,
    "losses": 9,
    "p_title_game": 0.0,
@@ -1950,7 +2653,11 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
   },
   {
    "id": 2050,
@@ -1965,29 +2672,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
-  },
-  {
-   "id": 2429,
-   "team": "Charlotte",
-   "conference": "American Athletic",
-   "rank": 131,
-   "rating": -23.1,
-   "wins": 1,
-   "losses": 11,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 1.0,
-   "expected_regular_season_wins": 1.0
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
   },
   {
    "id": 2534,
    "team": "Sam Houston",
    "conference": "Conference USA",
-   "rank": 132,
-   "rating": -23.4,
+   "rank": 131,
+   "rating": -22.5,
    "wins": 1,
    "losses": 11,
    "p_title_game": 0.0,
@@ -1995,14 +2691,37 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 1.0,
-   "expected_regular_season_wins": 1.0
+   "expected_regular_season_wins": 1.0,
+   "wins_range": [
+    1,
+    1
+   ]
   },
   {
-   "id": 2433,
-   "team": "UL Monroe",
-   "conference": "Sun Belt",
+   "id": 2429,
+   "team": "Charlotte",
+   "conference": "American Athletic",
+   "rank": 132,
+   "rating": -22.7,
+   "wins": 1,
+   "losses": 11,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 1.0,
+   "expected_regular_season_wins": 1.0,
+   "wins_range": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": 2006,
+   "team": "Akron",
+   "conference": "Mid-American",
    "rank": 133,
-   "rating": -24.5,
+   "rating": -22.9,
    "wins": 2,
    "losses": 10,
    "p_title_game": 0.0,
@@ -2010,14 +2729,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 2.0,
-   "expected_regular_season_wins": 2.0
+   "expected_regular_season_wins": 2.0,
+   "wins_range": [
+    2,
+    2
+   ]
   },
   {
    "id": 2309,
    "team": "Kent State",
    "conference": "Mid-American",
    "rank": 134,
-   "rating": -24.6,
+   "rating": -23.1,
    "wins": 3,
    "losses": 9,
    "p_title_game": 0.0,
@@ -2025,13 +2748,36 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": 2433,
+   "team": "UL Monroe",
+   "conference": "Sun Belt",
+   "rank": 135,
+   "rating": -23.5,
+   "wins": 2,
+   "losses": 10,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 2.0,
+   "expected_regular_season_wins": 2.0,
+   "wins_range": [
+    2,
+    2
+   ]
   },
   {
    "id": 2459,
    "team": "Northern Illinois",
    "conference": "Mountain West",
-   "rank": 135,
+   "rank": 136,
    "rating": -24.6,
    "wins": 1,
    "losses": 11,
@@ -2040,44 +2786,18 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 1.0,
-   "expected_regular_season_wins": 1.0
-  },
-  {
-   "id": 2006,
-   "team": "Akron",
-   "conference": "Mid-American",
-   "rank": 136,
-   "rating": -25.6,
-   "wins": 2,
-   "losses": 10,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 2.0,
-   "expected_regular_season_wins": 2.0
-  },
-  {
-   "id": 16,
-   "team": "Sacramento State",
-   "conference": "Mid-American",
-   "rank": 137,
-   "rating": -27.3,
-   "wins": 2,
-   "losses": 10,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 2.0,
-   "expected_regular_season_wins": 2.0
+   "expected_regular_season_wins": 1.0,
+   "wins_range": [
+    1,
+    1
+   ]
   },
   {
    "id": 2638,
    "team": "UTEP",
    "conference": "Mountain West",
-   "rank": 138,
-   "rating": -28.8,
+   "rank": 137,
+   "rating": -27.9,
    "wins": 1,
    "losses": 11,
    "p_title_game": 0.0,
@@ -2085,7 +2805,30 @@
    "p_playoff": 0.0,
    "p_bye": 0.0,
    "expected_wins": 1.0,
-   "expected_regular_season_wins": 1.0
+   "expected_regular_season_wins": 1.0,
+   "wins_range": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": 16,
+   "team": "Sacramento State",
+   "conference": "Mid-American",
+   "rank": 138,
+   "rating": -28.3,
+   "wins": 2,
+   "losses": 10,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 2.0,
+   "expected_regular_season_wins": 2.0,
+   "wins_range": [
+    2,
+    2
+   ]
   }
  ],
  "upcoming_games": [],

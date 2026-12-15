@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from src.config import load_config, repo_path
+from src.live import load_ppa, model_week
 from src.teams import TeamRegistry
 
 log = logging.getLogger(__name__)
@@ -37,6 +38,7 @@ def _game(g: dict, reg: TeamRegistry, hide_score: bool) -> dict:
             reg.unmatched.append(("games", f"{g.get(f'{side}Team')} (id {tid})"))
         out[f"{side}_id"] = tid
         out[f"{side}_name"] = reg.name(tid) if fbs else g.get(f"{side}Team")
+        out[f"{side}_cfbd"] = g.get(f"{side}Team")     # CFBD's spelling, to match its other feeds
         out[f"{side}_fbs"] = fbs
         out[f"{side}_conference"] = g.get(f"{side}Conference")
         out[f"{side}_points"] = None if hide_score else g.get(f"{side}Points")
@@ -159,7 +161,7 @@ def build_week(season_dir: Path, n: int, reg: TeamRegistry, cfg: dict) -> dict:
             missing.append("ap")
     _, playoff = latest_file("espn_playoff.json")
 
-    return {
+    out = {
         "season": int(season_dir.name), "week": n,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "teams": list(reg.by_id.values()),
@@ -179,6 +181,17 @@ def build_week(season_dir: Path, n: int, reg: TeamRegistry, cfg: dict) -> dict:
         # SP+ rows ESPN's table had under names we don't recognize (those teams use CFBD).
         "sp_skipped": (_read(wdirs[n] / "espn_sp.json") or {}).get("skipped") or [],
     }
+    # Our projection model (src/live.py): its rating joins SP+ and FPI as a source.
+    if cfg.get("projection"):
+        hist = repo_path(cfg["paths"].get("history", "data/history"))
+        model = model_week(out, load_ppa(season_dir, hist, n), cfg)
+        if model:
+            out["model"] = model
+            out["ratings"]["model"] = model["rating"]
+            out["sources"]["model"] = n
+        else:
+            missing.append("model")
+    return out
 
 
 def normalize_season(season: int, cfg: dict) -> list[Path]:

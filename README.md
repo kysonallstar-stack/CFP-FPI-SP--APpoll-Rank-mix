@@ -1,7 +1,9 @@
 # CFB Blend
 
-A weekly college football ranking that blends computer ratings (SP+ and ESPN's
-FPI) with the AP poll, plus 12-team playoff odds from 10,000 simulated seasons.
+A weekly college football projection system: our own preseason-to-postseason team
+ratings, game predictions, who *should* make the playoff (two ways), and 12-team
+playoff odds from 10,000 simulated seasons. Think of the baseball projection
+systems (FanGraphs, Baseball-Reference), for college football.
 
 **Site:** https://kysonallstar-stack.github.io/CFP-FPI-SP--APpoll-Rank-mix/
 (updates Sunday 1:17 p.m. Mountain, about an hour after the AP poll, with follow-up
@@ -9,41 +11,37 @@ checks Monday and Wednesday mornings; takes the offseason off)
 
 ## The method, in plain language
 
-**1. The computers.** Four ratings, each converted to a z-score (how many
-standard deviations above or below average) and combined:
-- **SP+** and **FPI** from ESPN, weight 1.0 each. These are the strongest
-  systems. They're read straight from ESPN's data feeds (SP+ from the table in
-  Bill Connelly's weekly article, FPI from the FPI page's feed), because CollegeFootballData can run a
-  week or more behind on them. If ESPN can't be read, CollegeFootballData's
-  copy is used instead.
-- **Elo** (from CollegeFootballData) and **our own margin rating**, weight 0.5
-  each. Both are recalculated from every game played, so they are always
-  current. The margin rating is a standard "who beat whom by how much" fit,
-  with blowouts capped at 28 points; it's used from week 4 on.
+**1. Our model** (`src/project.py`, tested in [reports/PROJECTION.md](reports/PROJECTION.md)).
+- *Preseason:* a regression fit on 2014–2025 using last season's rating (and the
+  one before), returning production, roster talent, recruiting, transfers and
+  coaching changes. The projections are spread back out ×1.4, because last
+  season's rating is itself noisy and pulls everything toward average.
+- *In season:* every game adds two opponent-adjusted looks at each team, the final
+  margin (capped at 40) and play-by-play efficiency without garbage time
+  (`src/live.py`). The preseason projection counts as 6 games of evidence, so a
+  team is about half preseason after 4 games and a quarter by season's end.
+- Tested on 2021–2026 using only what was known each week: it misses the final
+  margin by 12.6 points per game, against Vegas's 12.0.
 
-So two-thirds of the computer side is ESPN's ratings and one-third always
-reflects last weekend. When SP+ or FPI is out of date, the site footer says
-which week it's from.
+**2. The rating** blends our model with ESPN's **SP+** and **FPI** (z-scores):
+half ours through week 3, 30% ours from week 5. On 2026 games that mix predicted
+as well as SP+ and FPI alone. SP+ and FPI are read straight from ESPN, falling
+back to CollegeFootballData's copy. **The AP poll is not in the rating:** it
+didn't improve predictions, so it's shown for comparison only. The rating is in
+points, so the difference between two teams is a predicted margin.
 
-**2. The humans.** The AP poll's vote points are put on the same scale, so the
-gaps between teams match the gaps in votes, not just the rank order. That
-includes teams "receiving votes" outside the Top 25 (shown as RV). Every team
-with no votes is treated as "no better than one step below the last
-vote-getter". Being unranked can pull a good team down on the poll side,
-but it never pulls a bad team *up*.
+**3. Who should be in?** (`src/lenses.py`). Two views next to the committee's,
+from week 4 on:
+- *Best so far:* our model fit on this season's results only (no preseason, no polls).
+- *Earned:* strength of record, the chance that the 12th-best team by results
+  would do at least as well against the same schedule.
+Each gets a 12-team field under the real rules (conference champions, the best
+Group of 6 team, Notre Dame's rule). Each team also gets a *likely rank* range
+(where it lands 80% of the time, given the model's uncertainty).
 
-**3. The blend.** `blend = (1 - w) × computers + w × poll`. The poll's weight
-`w` grows from 25% (week 5 or earlier) to 40% (week 12 or later), because a
-poll means more once voters have seen more games. The result is converted back
-to points, so the difference between two teams' ratings is a predicted margin.
-
-**4. The committee.** Once the College Football Playoff committee releases its
-rankings (early November), they replace the AP poll at a 50% weight in a
-separate *selection rating*. That rating is only used to predict whom the
-committee picks. Game predictions keep using the AP, because the committee's
-opinion doesn't help predict scores. The "Disagree" page compares the
-committee to the computers, which shows where its choices depart from the
-numbers.
+**4. The committee.** Playoff odds predict the *real* committee, so they use a
+separate *selection rating*: the rating blended with the AP poll (25% → 40% over
+weeks 5–12), with the committee's own rankings replacing the AP once released.
 
 **5. Game odds.** Predicted margin = rating difference × 0.9 + 2.7 points for
 the home team (0 at a neutral site). A normal distribution with a standard
@@ -140,11 +138,12 @@ be late. So:
 
 ## Known weaknesses
 
-- **The preseason prior.** Early in the season, SP+ and FPI lean heavily on
-  preseason expectations (returning players, recruiting, last year's results).
-  A team that's much better or worse than expected takes weeks to show up in
-  the ratings. The AP poll has the same problem. The backtest shows ratings
-  still move about 6–7 points after week 4 on average.
+- **The preseason projection is a guess.** It counts as 6 games of evidence, so
+  a team far better or worse than projected takes about a month to fully show
+  up. The *Best so far* view and the *Likely rank* ranges exist so the site stays
+  useful when the projection is wrong.
+- **Vegas is better.** Our model alone misses by about half a point more per game
+  than the closing line over 2021–2026, most in the first two weeks.
 - **Few games between conferences.** Conferences mostly play themselves, so
   cross-conference strength rests on a small number of non-conference games
   (about 160–175 FBS-vs-FBS games a season). One lopsided September result can
@@ -157,10 +156,6 @@ be late. So:
   as "what usually happens", not a prediction of the committee's thinking.
 - **Injuries aren't modeled**, especially quarterback injuries. A team that
   loses its starting QB keeps its rating until its results drag it down.
-- **Elo and the margin rating favor unbeaten teams with weak schedules** more
-  than SP+ does, which lifts some Group of 6 teams. On week-5 games they made
-  predictions slightly worse (average miss 12.0 vs 11.7 points) in a week when
-  SP+/FPI were fresh; they earn their place in the weeks SP+/FPI are stale.
 - **Simplified tiebreakers.** Conference ties are broken by record among the
   tied teams, then record against common opponents, then rating. Real
   tiebreakers go further (opponents' records, the ACC's new "body of work"
@@ -188,7 +183,9 @@ The 2026 season is reviewed in [reports/REVIEW_2026.md](reports/REVIEW_2026.md):
 real SP+/FPI predictions scored week by week, playoff odds against the actual
 field, and the committee model against the weekly CFP rankings.
 
-See [reports/BACKTEST.md](reports/BACKTEST.md). In short, replaying 2024 and
+The projection model is tested in [reports/PROJECTION.md](reports/PROJECTION.md)
+(tuned on 2015–2019, scored on 2021–2026). The older blend's backtest is
+[reports/BACKTEST.md](reports/BACKTEST.md). In short, replaying 2024 and
 2025 week by week (with Elo and our own margin rating standing in for SP+/FPI,
 which have no weekly history):
 - the blend picked winners about 69–73% of the time, about as often as Vegas;

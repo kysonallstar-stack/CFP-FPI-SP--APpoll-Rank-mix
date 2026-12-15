@@ -11,6 +11,7 @@ from src import espn, site
 from src.cfbd import CFBDClient
 from src.config import load_config, repo_path
 from src.fetch import fetch_season
+from src.history import keep_current
 from src.normalize import normalize_season
 from src.rating import write_outputs
 from src.teams import TeamRegistry
@@ -37,6 +38,9 @@ def main() -> None:
         except RuntimeError as e:  # e.g. next season's calendar isn't published yet
             log.info("Nothing to fetch yet: %s", e)
             return
+        hist = keep_current(client, repo_path(cfg["paths"].get("history", "data/history")), args.season)
+        if any(hist.values()):
+            log.info("history: refreshed %s", hist)
         log.info("fetch: %d week(s) updated, %d API call(s)", len(summary["fetched"]), client.calls)
         if cfg.get("espn", {}).get("enabled") and summary["latest_week"] is not None:
             raw_root = repo_path(cfg["paths"]["raw"])

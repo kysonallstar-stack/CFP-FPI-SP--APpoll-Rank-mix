@@ -141,15 +141,18 @@ def with_srs(week_data: dict, cfg: dict) -> dict:
     return out
 
 
-def metrics_side(ratings: dict, team_ids: list, rcfg: dict) -> tuple[dict, list]:
-    """Average z-scores of the configured metric sources; fall back (e.g. to Elo) if none have data."""
+def metrics_side(ratings: dict, team_ids: list, rcfg: dict, week: int = 0) -> tuple[dict, list]:
+    """Average z-scores of the configured metric sources; fall back (e.g. to Elo) if none have data.
+    The model's weight can ramp with the week (rating.model_weight)."""
     used = [s for s in rcfg["metric_sources"] if ratings.get(s)]
     if not used:
         used = [s for s in rcfg["metric_fallback"] if ratings.get(s)]
     if not used:
         raise ValueError("No metric ratings available for this week")
     zs = {s: zscores({t: ratings[s][t] for t in team_ids if t in ratings[s]}) for s in used}
-    wts = rcfg.get("metric_weights") or {}
+    wts = dict(rcfg.get("metric_weights") or {})
+    if rcfg.get("model_weight"):
+        wts["model"] = poll_weight(week, rcfg["model_weight"])
     avg = {}
     for t in team_ids:
         parts = [(zs[s][t], wts.get(s, 1.0)) for s in used if t in zs[s]]
@@ -210,12 +213,14 @@ def _ranks(values: dict) -> dict:
     return {t: i + 1 for i, t in enumerate(sorted(values, key=values.get, reverse=True))}
 
 
-def _blend(week_data: dict, metrics: dict, cfg: dict, method: str, use_cfp: bool):
+def _blend(week_data: dict, metrics: dict, cfg: dict, method: str, use_cfp: bool, selection: bool = False):
     points, src = poll_points(week_data, use_cfp)
     poll = poll_side(points, metrics, method)
     if not poll:
         return dict(metrics), {}, points, None, 0.0
-    w = cfg["cfp"]["weight"] if src == "cfp" else poll_weight(week_data["week"], cfg["weight"])
+    # The predictive rating can leave the poll out (weight 0); the committee model keeps it.
+    ramp = cfg.get("selection_weight", cfg["weight"]) if selection else cfg["weight"]
+    w = cfg["cfp"]["weight"] if src == "cfp" else poll_weight(week_data["week"], ramp)
     blend = zscores({t: (1 - w) * metrics[t] + w * poll[t] for t in metrics})
     return blend, poll, points, src, w
 
@@ -234,20 +239,23 @@ def blend_week(week_data: dict, cfg: dict, method: str | None = None) -> dict:
     ratings = week_data["ratings"]
     week = week_data["week"]
 
-    metrics, used = metrics_side(ratings, team_ids, rcfg)
+    metrics, used = metrics_side(ratings, team_ids, rcfg, week)
     blend, poll, points, poll_src, w = _blend(week_data, metrics, cfg, method, use_cfp=False)
-    sel, _, _, sel_src, sel_w = _blend(week_data, metrics, cfg, method, use_cfp=ccfg["replace_ap"])
+    sel, _, _, sel_src, sel_w = _blend(week_data, metrics, cfg, method, use_cfp=ccfg["replace_ap"], selection=True)
 
     sp = ratings.get("sp") or {}
     if sp:
         sp_vals = [sp[t] for t in team_ids if t in sp]
         scale_mean, scale_sd = st.mean(sp_vals), st.pstdev(sp_vals)
+    elif ratings.get("model"):          # no SP+ yet (e.g. preseason): use our model's scale
+        mv = [ratings["model"][t] for t in team_ids if t in ratings["model"]]
+        scale_mean, scale_sd = st.mean(mv), st.pstdev(mv)
     else:
         scale_mean, scale_sd = 0.0, rcfg["fallback_points_sd"]
 
     names = {str(t["id"]): t for t in week_data["teams"]}
     src_ranks = {s: _ranks({t: v for t, v in (ratings.get(s) or {}).items() if t in metrics})
-                 for s in ("sp", "fpi", "elo", "srs")}
+                 for s in ("sp", "fpi", "elo", "srs", "model")}
     # Disagreement is measured against the committee once it ranks teams, else the AP.
     # Teams "receiving votes" have points but no rank; they count as unranked here.
     ranked = lambda key: {str(p["id"]): p["rank"] for p in (week_data["polls"].get(key) or []) if p.get("rank")}
@@ -269,6 +277,7 @@ def blend_week(week_data: dict, cfg: dict, method: str | None = None) -> dict:
             "metrics_rank": metrics_rank[t],
             "sp_rank": src_ranks["sp"].get(t), "fpi_rank": src_ranks["fpi"].get(t),
             "elo_rank": src_ranks["elo"].get(t), "srs_rank": src_ranks["srs"].get(t),
+            "model_rank": src_ranks["model"].get(t),
             "ap_rank": ap_rank.get(t), "ap_points": points.get(t) if poll_src == "ap" else None,
             "cfp_rank": cfp_rank.get(t),
             "wins": rec["w"], "losses": rec["l"], "conf_wins": rec["cw"], "conf_losses": rec["cl"],

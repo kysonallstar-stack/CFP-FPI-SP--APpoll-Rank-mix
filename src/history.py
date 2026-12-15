@@ -79,6 +79,36 @@ def fetch_history(client, root: Path, seasons: list[int], refresh: set[int] = fr
     return manifest
 
 
+# What the preseason projection needs from the season about to start, and what
+# a finished season adds once its bowls are over.
+PRESEASON = ["teams_fbs", "returning", "talent", "recruiting", "portal", "coaches"]
+FINISHED = ["games", "lines", "rankings", "sp", "fpi", "srs", "elo", "advanced_season", "ppa_games"]
+
+
+def keep_current(client, root: Path, season: int, now: datetime | None = None) -> dict:
+    """Run by the weekly job. Downloads this season's preseason inputs if missing
+    (re-downloaded through August, while rosters and the portal still change),
+    and re-downloads last season's results once, after its bowls (any file
+    fetched before February 1 of this year is from before the title game)."""
+    now = now or datetime.now(timezone.utc)
+    manifest_path = root / "manifest.json"
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+
+    def fetched(s, name):
+        v = manifest.get(str(s), {}).get(name)
+        return datetime.fromisoformat(v["fetched_at"]) if isinstance(v, dict) else None
+
+    pre_stale = [n for n in PRESEASON if (f := fetched(season, n)) is None
+                 or (now.month == 8 and f < now.replace(day=1, hour=0, minute=0, second=0, microsecond=0))]
+    cutoff = datetime(season, 2, 1, tzinfo=timezone.utc)
+    post_stale = [n for n in FINISHED if (f := fetched(season - 1, n)) is None or f < cutoff]
+    if pre_stale:
+        fetch_history(client, root, [season], refresh={season}, only=pre_stale)
+    if post_stale:
+        fetch_history(client, root, [season - 1], refresh={season - 1}, only=post_stale)
+    return {"preseason": pre_stale, "last_season": post_stale}
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     cfg = load_config()

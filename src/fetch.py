@@ -11,6 +11,8 @@ Layout:
                         the AP is usually Sunday, CFP rankings are Tuesday night, and
                         either can be late. One API call covers the whole season.
       elo.json       Elo after week n
+      ppa.json       per-game efficiency (points added per play, garbage time removed)
+      lines.json     Vegas lines for week n's games (closing lines once it's final)
       sp.json/fpi.json  snapshot of the "current" values while week n is the latest
                      finished week (current season only; the API has no weekly history).
                      Re-taken on every run until the next week finishes, so a late
@@ -145,6 +147,15 @@ def fetch_season(client, season: int, raw_root: Path, cfg: dict, now: datetime |
             missing.append(f"{len(unfinished)} game(s) without a final score")
         if n > 0:
             _write(wdir / "games.json", games)
+            # Efficiency and lines arrive with the games; refetched until the week is frozen.
+            for name, endpoint, params in [
+                ("ppa.json", "ppa/games", {"excludeGarbageTime": "true", "seasonType": "regular"}),
+                ("lines.json", "lines", {"seasonType": "regular"}),
+            ]:
+                data = client.get(endpoint, year=season, week=n, **params)
+                _write(wdir / name, data or [])
+                if games and not data:
+                    missing.append(name[:-5])
             if not (wdir / "elo.json").exists():
                 elo = client.get("ratings/elo", year=season, week=n)
                 _write(wdir / "elo.json", elo)

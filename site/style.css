@@ -228,3 +228,22 @@ tbody tr:hover td, tbody tr:focus-within td { background: var(--accent-soft); }
 /* Week-over-week change */
 .trend { margin: 4px 0 8px; font-size: 14px; }
 .vsexp { font-size: 12px; font-weight: 400; white-space: nowrap; }
+
+/* Scorecard */
+.stats.score { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 720px) { .stats.score { grid-template-columns: repeat(4, 1fr); } }
+.more-box { margin: 4px 0 16px; }
+.more-box summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; }
+
+/* Playoff fields side by side: fixed layout so all three fit a phone. */
+.ftable { font-size: 13px; table-layout: fixed; width: 100%; }
+.ftable th, .ftable td { padding-left: 5px; padding-right: 5px; }
+.ftable th:first-child, .ftable td:first-child { width: 2.6em; }
+.fcell a { display: flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; min-width: 0; }
+.fcell .logo { width: 18px; height: 18px; flex: none; }
+.fcell span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.fcell.all { background: var(--accent-soft); }
+.fcell.solo a span { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+@media (max-width: 480px) { .fcell .logo { display: none; } .ftable { font-size: 12px; } }
+
+[hidden] { display: none !important; }
