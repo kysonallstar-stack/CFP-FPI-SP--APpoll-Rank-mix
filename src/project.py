@@ -62,27 +62,38 @@ class Season:
                 "away": g["awayId"] if g["awayId"] in fbs else FCS,
                 "hp": g["homePoints"], "ap": g["awayPoints"], "neutral": bool(g.get("neutralSite")),
                 "home_name": g["homeTeam"], "away_name": g["awayTeam"],
+                # Known before kickoff: CFBD's Elo. Known after: its post-game win
+                # probability (how likely the home team was to win given the box score).
+                "elo_h": g.get("homePregameElo"), "elo_a": g.get("awayPregameElo"),
+                "pwp": g.get("homePostgameWinProbability"), "date": (g.get("startDate") or "")[:10],
             })
         self.games.sort(key=lambda g: (g["week"], g["id"]))
         self.last_regular_week = last_reg
 
         # Net efficiency per game, from the home side: (home off - home def) PPA per play.
         by_game = {g["id"]: g for g in self.games}
-        self.eff = {}
+        self.eff, self.eff_split = {}, {}
         for r in load("ppa_games"):
             g = by_game.get(r["gameId"])
             off, dfn = (r.get("offense") or {}).get("overall"), (r.get("defense") or {}).get("overall")
             if g is None or off is None or dfn is None or g["id"] in self.eff and r["team"] != g["home_name"]:
                 continue
             net = off - dfn
-            self.eff[g["id"]] = net if r["team"] == g["home_name"] else -net
+            sign = 1 if r["team"] == g["home_name"] else -1
+            self.eff[g["id"]] = sign * net
+            o, df = r.get("offense") or {}, r.get("defense") or {}
+            if None not in (o.get("passing"), df.get("passing"), o.get("rushing"), df.get("rushing")):
+                self.eff_split[g["id"]] = (sign * (o["passing"] - df["passing"]), sign * (o["rushing"] - df["rushing"]))
 
         # Closing lines: median spread across books, as a predicted home margin.
-        self.line = {}
+        self.line, self.line_open = {}, {}
         for l in load("lines"):
             spreads = [x["spread"] for x in l.get("lines") or [] if x.get("spread") is not None]
             if spreads:
                 self.line[l["id"]] = -float(np.median(spreads))
+            opens = [x["spreadOpen"] for x in l.get("lines") or [] if x.get("spreadOpen") is not None]
+            if opens:
+                self.line_open[l["id"]] = -float(np.median(opens))
 
         self.returning = {self.by_name[r["team"]]: r for r in load("returning") if r["team"] in self.by_name}
         self.talent = {self.by_name[r["team"]]: float(r["talent"]) for r in load("talent") if r["team"] in self.by_name}
@@ -128,7 +139,7 @@ def load_season(root: str, season: int) -> Season:
 
 def fit_ratings(games: list[dict], teams: list, prior: dict | None, p: dict,
                 eff: dict | None = None, *, prior_games: float | None = None, cap: float | None = None,
-                details: bool = False) -> dict:
+                details: bool = False, now: int | None = None, prior_scale: dict | None = None) -> dict:
     """Weighted least squares, ridge-pulled toward `prior` (average if None).
 
     Each margin counts with weight 1, each efficiency look with p["eff_weight"].
@@ -156,15 +167,32 @@ def fit_ratings(games: list[dict], teams: list, prior: dict | None, p: dict,
         A[h, h] += w; A[a, a] += w; A[h, a] -= w; A[a, h] -= w
         b[h] += w * y; b[a] -= w * y
 
+    # Optional knobs (experiments; all off by default):
+    #   decay       half-life in weeks: older games count less (needs `now`)
+    #   tail        slope of the margin beyond the cap (0 = hard cap)
+    #   wp_weight   weight of CFBD's post-game win probability, as points
+    #   fcs_weight  weight of games against FCS teams
+    decay, tail = p.get("decay"), p.get("tail", 0.0)
+    wpw, fcsw = p.get("wp_weight", 0.0), p.get("fcs_weight", 1.0)
     for g in games:
         h, a = idx.get(g["home"]), idx.get(g["away"])
         if h is None or a is None or h == a:
             continue
         edge = 0.0 if g["neutral"] else hfa
-        add(h, a, float(np.clip(g["hp"] - g["ap"], -cap, cap)) - edge, 1.0)
+        w = 0.5 ** ((now - g["week"]) / decay) if decay and now is not None else 1.0
+        if FCS in (g["home"], g["away"]):
+            w *= fcsw
+        m = g["hp"] - g["ap"]
+        m = float(np.clip(m, -cap, cap)) + tail * (m - np.clip(m, -cap, cap))
+        add(h, a, m - edge, w)
         if ew and eff and g["id"] in eff:
-            add(h, a, k * eff[g["id"]] - edge, ew)
+            add(h, a, k * eff[g["id"]] - edge, ew * w)
+        if wpw and g.get("pwp") is not None:
+            z = _probit(min(max(g["pwp"], 0.01), 0.99))
+            add(h, a, p.get("resid_sd", 16.0) * z - edge, wpw * w)
     lam = np.full(n, float(prior_games))
+    if prior_scale:
+        lam *= np.array([prior_scale.get(t, 1.0) for t in ids])
     M = A + np.diag(lam)
     r = np.linalg.solve(M, b + lam * m0)
     ratings = {t: float(r[i]) for t, i in idx.items()}
@@ -174,6 +202,12 @@ def fit_ratings(games: list[dict], teams: list, prior: dict | None, p: dict,
     info = {t: {"evidence": float(A[i, i]), "share": float(lam[i] / (lam[i] + A[i, i])),
                 "sd": float(np.sqrt(var[i]))} for t, i in idx.items()}
     return ratings, info
+
+
+def _probit(x: float) -> float:
+    """Inverse standard normal CDF."""
+    from statistics import NormalDist
+    return NormalDist().inv_cdf(x)
 
 
 def stretch(prior: dict, teams: list, factor: float) -> dict:
@@ -199,7 +233,8 @@ def final_ratings(s: Season, p: dict) -> dict:
     """End-of-season results-only rating (all games incl. bowls): what the
     preseason projection is fit to. Barely pulled toward average, blowouts
     barely capped, so it keeps the real spread between teams."""
-    return fit_ratings(s.games, s.fbs, None, p, s.eff, prior_games=p["target_prior_games"], cap=p["target_cap"])
+    return fit_ratings(s.games, s.fbs, None, {**p, "fcs_weight": 1.0}, s.eff,
+                       prior_games=p["target_prior_games"], cap=p["target_cap"])
 
 
 def _z(d: dict, keys) -> dict:

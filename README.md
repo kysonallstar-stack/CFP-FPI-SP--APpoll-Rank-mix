@@ -18,10 +18,12 @@ checks Monday and Wednesday mornings; takes the offseason off)
   season's rating is itself noisy and pulls everything toward average.
 - *In season:* every game adds two opponent-adjusted looks at each team, the final
   margin (capped at 40) and play-by-play efficiency without garbage time
-  (`src/live.py`). The preseason projection counts as 6 games of evidence, so a
-  team is about half preseason after 4 games and a quarter by season's end.
+  (`src/live.py`). Games against FCS teams count half. The preseason projection
+  counts as 4 games of evidence, so a team is under half preseason after 3 games
+  and under a fifth by season's end.
 - Tested on 2021–2026 using only what was known each week: it misses the final
-  margin by 12.6 points per game, against Vegas's 12.0.
+  margin by 12.6 points per game, against Vegas's 12.0 (closing) and 12.2
+  (opening). Ideas tried to close the gap: [reports/EXPERIMENTS.md](reports/EXPERIMENTS.md).
 
 **2. The rating** blends our model with ESPN's **SP+** and **FPI** (z-scores):
 half ours through week 3, 30% ours from week 5. On 2026 games that mix predicted
@@ -138,7 +140,7 @@ be late. So:
 
 ## Known weaknesses
 
-- **The preseason projection is a guess.** It counts as 6 games of evidence, so
+- **The preseason projection is a guess.** It counts as 4 games of evidence, so
   a team far better or worse than projected takes about a month to fully show
   up. The *Best so far* view and the *Likely rank* ranges exist so the site stays
   useful when the projection is wrong.

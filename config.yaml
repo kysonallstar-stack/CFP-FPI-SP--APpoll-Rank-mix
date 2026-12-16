@@ -113,7 +113,8 @@ cfp:
 projection:
   hfa: 2.0                     # home field, points
   cap: 40                      # cap each game's margin at this when updating ratings
-  prior_games: 6               # the preseason projection counts as this many games
+  prior_games: 4               # the preseason projection counts as this many games
+  fcs_weight: 0.5              # games against FCS teams count half (see reports/EXPERIMENTS.md)
   eff_weight: 0.5              # weight of a game's efficiency vs its final margin
   eff_scale: 52.0              # net points added per play -> points (fit on 2023 games)
   stretch: 1.4                 # spread preseason projections out (undoes regression to the mean)
