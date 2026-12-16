@@ -319,8 +319,15 @@ function renderSurprises() {
   const moved = teams.filter((t) => t.mdl != null && t.pre != null && !t.new_fbs).map((t) => ({ t, dv: t.mdl - t.pre }));
   const up = moved.slice().sort((a, b) => b.dv - a.dv).slice(0, 10);
   const down = moved.slice().sort((a, b) => a.dv - b.dv).slice(0, 10);
-  const mrow = ({ t, dv }) => `<li data-id="${t.id}"><span>${logo(t)} <b>${esc(t.name)}</b> <span class="dim">${rec(t)}</span></span>
-    <span class="ranks">${t.pre.toFixed(1)} → ${t.mdl.toFixed(1)} <span class="${dv > 0 ? "win" : "loss"}">(${signed(dv)})</span></span></li>`;
+  // Dumbbells on one shared scale (every row comparable): gray = preseason, blue = now.
+  const shown = [...up, ...down];
+  const dlo = Math.min(...shown.map(({ t }) => Math.min(t.pre, t.mdl))), dhi = Math.max(...shown.map(({ t }) => Math.max(t.pre, t.mdl)));
+  const at = (v) => (((v - dlo) / (dhi - dlo)) * 100).toFixed(1);
+  const mrow = ({ t, dv }) => `<li class="drow" data-id="${t.id}"><div class="dtop"><span>${logo(t)} <b>${esc(t.name)}</b> <span class="dim">${rec(t)}</span></span>
+    <span class="ranks">${t.pre.toFixed(1)} → ${t.mdl.toFixed(1)} <span class="${dv > 0 ? "win" : "loss"}">(${dv > 0 ? "▲" : "▼"}${Math.abs(dv).toFixed(1)})</span></span></div>
+    <div class="dumb" aria-hidden="true"><span class="dseg ${dv > 0 ? "up" : "down"}" style="left:${at(Math.min(t.pre, t.mdl))}%;width:${
+      (at(Math.max(t.pre, t.mdl)) - at(Math.min(t.pre, t.mdl))).toFixed(1)}%"></span>
+      <span class="dot pre" style="left:${at(t.pre)}%"></span><span class="dot now" style="left:${at(t.mdl)}%"></span></div></li>`;
 
   const useCfp = teams.some((t) => t.cfp != null), human = useCfp ? "CFP" : "AP";
   const hr = (t) => (useCfp ? t.cfp : t.ap) || 26;
@@ -340,6 +347,8 @@ function renderSurprises() {
     <p class="note">Our model's rating now vs. its preseason projection, in points vs. an average team. Big moves
       are what the projection missed: a breakout, an injury, a coaching change that worked, or a schedule
       that hid something.</p>
+    <div class="plegend"><span><i class="pre"></i>Preseason</span><span><i class="now"></i>Now</span>
+      <span class="dim">all bars share one scale, ${dlo.toFixed(0)} to ${dhi.toFixed(0)} points</span></div>
     <div class="split">
       <div><h3>Better than projected</h3><ol class="dlist">${up.map(mrow).join("")}</ol></div>
       <div><h3>Worse than projected</h3><ol class="dlist">${down.map(mrow).join("")}</ol></div>
@@ -405,30 +414,81 @@ function renderOdds() {
 }
 
 // ---------- team detail ---------------------------------------------------
-// Rating by week as a small SVG line chart; each point labeled with the rank.
+// Rating by week as a small SVG line chart. Per the dataviz rules: label only the
+// start, the end and the best/worst weeks (never every point); a crosshair and
+// readout on hover or arrow keys; and a plain table with every value.
 function historyChart(t) {
   const pts = t.hist;
   if (!pts || pts.length < 2) return `<p class="note">Not enough weeks yet.</p>`;
-  // Sized to the screen so the labels stay readable on a phone.
   const W = Math.round(Math.min(640, Math.max(300, ($("main").clientWidth || 640) - 40))), H = W < 500 ? 170 : 190;
-  const L = 34, R = 14, T = 20, B = 26;
+  const L = 34, R = 16, T = 22, B = 26;
   const ys = pts.map((p) => p[2]);
   let lo = Math.min(...ys), hi = Math.max(...ys);
   const pad = Math.max(2, (hi - lo) * 0.15); lo -= pad; hi += pad;
   const x = (i) => L + (i * (W - L - R)) / (pts.length - 1);
   const y = (v) => T + ((hi - v) * (H - T - B)) / (hi - lo);
-  const ticks = [lo + pad, (lo + hi) / 2, hi - pad].map((v) => Math.round(v));
+  const step = (hi - lo) > 24 ? 10 : (hi - lo) > 10 ? 5 : 2;
+  const ticks = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
   const line = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[2]).toFixed(1)}`).join("");
+  const ranks = pts.map((p) => p[1]);
+  const keep = new Set([0, pts.length - 1, ranks.indexOf(Math.min(...ranks)), ranks.lastIndexOf(Math.max(...ranks))]);
   const every = Math.max(1, Math.ceil(pts.length / Math.floor(W / 48)));
-  return `<svg viewBox="0 0 ${W} ${H}" class="lchart" role="img" aria-label="Rating by week">
+  state.chart = { pts, x, y, W, H, T, B };
+  return `<svg viewBox="0 0 ${W} ${H}" class="lchart" tabindex="0" role="img"
+      aria-label="Rating by week: ${pts.map((p) => `week ${p[0]} rank ${p[1]} rating ${p[2].toFixed(1)}`).join("; ")}">
     ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/>
       <text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="ax">${v}</text>`).join("")}
+    <line class="xh" x1="0" x2="0" y1="${T - 6}" y2="${H - B}" visibility="hidden"/>
     <path d="${line}" class="ln"/>
-    ${pts.map((p, i) => `<g><circle cx="${x(i)}" cy="${y(p[2])}" r="4" class="pt"/>
-      <title>Week ${p[0]}: #${p[1]}, rating ${p[2].toFixed(1)}</title>
-      ${i % every === 0 || i === pts.length - 1 ? `<text x="${x(i)}" y="${y(p[2]) - 9}" text-anchor="middle" class="rk">#${p[1]}</text>` : ""}
-      ${i % every === 0 || i === pts.length - 1 ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="ax">${p[0]}</text>` : ""}</g>`).join("")}
-  </svg><div class="note">Week (bottom) · rating in points (left) · rank above each point.</div>`;
+    ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p[2])}" r="4" class="pt"/>
+      ${keep.has(i) ? `<text x="${x(i)}" y="${y(p[2]) - 10}" text-anchor="middle" class="rk">#${p[1]}</text>` : ""}
+      ${i % every === 0 || i === pts.length - 1 ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="ax">${p[0]}</text>` : ""}`).join("")}
+    <rect class="hit" x="0" y="0" width="${W}" height="${H}"/>
+  </svg><div class="ctip" hidden></div>
+  <div class="note">Rating in points (left) by week (bottom); rank shown at the start, the end, and the best and
+    worst weeks. Hover or use the arrow keys for every week.</div>
+  <details class="tview"><summary>Show as a table</summary>
+    <table><thead><tr><th>Week</th><th class="num">Rank</th><th class="num">Rating</th></tr></thead>
+    <tbody>${pts.map((p) => `<tr><td>${p[0]}</td><td class="num">#${p[1]}</td><td class="num">${p[2].toFixed(1)}</td></tr>`).join("")}</tbody></table>
+  </details>`;
+}
+
+// Crosshair + readout: snaps to the nearest week; same on keyboard focus.
+function bindChart(box) {
+  const svg = box && box.querySelector(".lchart");
+  if (!svg || !state.chart) return;
+  const { pts, x, y, W } = state.chart, tip = box.querySelector(".ctip"), xh = svg.querySelector(".xh");
+  let cur = pts.length - 1;
+  const show = (i) => {
+    cur = Math.max(0, Math.min(pts.length - 1, i));
+    const [wk, rk, rt] = pts[cur], scale = svg.getBoundingClientRect().width / W;
+    xh.setAttribute("x1", x(cur)); xh.setAttribute("x2", x(cur)); xh.setAttribute("visibility", "visible");
+    tip.replaceChildren();                       // textContent only: no HTML from data
+    const v = document.createElement("b"); v.textContent = rt.toFixed(1);
+    const l = document.createElement("span"); l.textContent = `Week ${wk} · rank #${rk}`;
+    tip.append(v, l);
+    tip.hidden = false;
+    // SVG elements have no offsetLeft/Top: measure against the chart box instead.
+    const sr = svg.getBoundingClientRect(), br = box.getBoundingClientRect();
+    const left = x(cur) * scale + (sr.left - br.left), top = y(rt) * scale + (sr.top - br.top);
+    tip.style.left = `${Math.min(Math.max(left - tip.offsetWidth / 2, 4), box.clientWidth - tip.offsetWidth - 4)}px`;
+    // Above the point if there's room, else below it.
+    tip.style.top = `${top - tip.offsetHeight - 12 >= 0 ? top - tip.offsetHeight - 12 : top + 14}px`;
+  };
+  const hide = () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); };
+  svg.addEventListener("pointermove", (e) => {
+    const r = svg.getBoundingClientRect(), px = ((e.clientX - r.left) / r.width) * W;
+    let best = 0;
+    pts.forEach((_, i) => { if (Math.abs(x(i) - px) < Math.abs(x(best) - px)) best = i; });
+    show(best);
+  });
+  svg.addEventListener("pointerleave", hide);
+  svg.addEventListener("focus", () => show(cur));
+  svg.addEventListener("blur", hide);
+  svg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); show(cur + (e.key === "ArrowRight" ? 1 : -1)); }
+  });
 }
 
 // Preseason projection vs. now on one scale.
@@ -519,6 +579,7 @@ function renderTeam(id) {
     ${state.data.whatif && games.some((g) => g.hp == null)
       ? `<button type="button" class="more" id="win-out">What if ${esc(t.name)} wins out?</button>` : ""}
 `;
+  bindChart(el.querySelector(".chart"));
   const btn = $("#win-out");
   if (btn) btn.addEventListener("click", () => winOut(id));
 }
