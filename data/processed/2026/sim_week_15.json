@@ -592,7 +592,7 @@
    "team": "Oklahoma State",
    "conference": "Big 12",
    "rank": 30,
-   "rating": 11.9,
+   "rating": 11.8,
    "wins": 8,
    "losses": 4,
    "p_title_game": 0.0,
@@ -1162,7 +1162,7 @@
    "team": "Tulsa",
    "conference": "American Athletic",
    "rank": 61,
-   "rating": 1.7,
+   "rating": 1.6,
    "wins": 7,
    "losses": 5,
    "p_title_game": 0.0,
@@ -1219,7 +1219,7 @@
    "team": "UTSA",
    "conference": "American Athletic",
    "rank": 64,
-   "rating": 1.0,
+   "rating": 0.9,
    "wins": 11,
    "losses": 2,
    "p_title_game": 1.0,
@@ -1485,7 +1485,7 @@
    "team": "Jacksonville State",
    "conference": "Conference USA",
    "rank": 78,
-   "rating": -1.1,
+   "rating": -1.0,
    "wins": 10,
    "losses": 3,
    "p_title_game": 1.0,
@@ -1766,29 +1766,10 @@
    ]
   },
   {
-   "id": 151,
-   "team": "East Carolina",
-   "conference": "American Athletic",
-   "rank": 93,
-   "rating": -6.0,
-   "wins": 7,
-   "losses": 5,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 7.0,
-   "expected_regular_season_wins": 7.0,
-   "wins_range": [
-    7,
-    7
-   ]
-  },
-  {
    "id": 195,
    "team": "Ohio",
    "conference": "Mid-American",
-   "rank": 94,
+   "rank": 93,
    "rating": -6.0,
    "wins": 8,
    "losses": 4,
@@ -1801,6 +1782,25 @@
    "wins_range": [
     8,
     8
+   ]
+  },
+  {
+   "id": 151,
+   "team": "East Carolina",
+   "conference": "American Athletic",
+   "rank": 94,
+   "rating": -6.0,
+   "wins": 7,
+   "losses": 5,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 7.0,
+   "expected_regular_season_wins": 7.0,
+   "wins_range": [
+    7,
+    7
    ]
   },
   {
@@ -1918,10 +1918,29 @@
    ]
   },
   {
-   "id": 5,
-   "team": "UAB",
-   "conference": "American Athletic",
+   "id": 2084,
+   "team": "Buffalo",
+   "conference": "Mid-American",
    "rank": 101,
+   "rating": -8.8,
+   "wins": 9,
+   "losses": 4,
+   "p_title_game": 1.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 9.0,
+   "expected_regular_season_wins": 9.0,
+   "wins_range": [
+    9,
+    9
+   ]
+  },
+  {
+   "id": 338,
+   "team": "Kennesaw State",
+   "conference": "Conference USA",
+   "rank": 102,
    "rating": -8.9,
    "wins": 6,
    "losses": 6,
@@ -1937,29 +1956,29 @@
    ]
   },
   {
-   "id": 2084,
-   "team": "Buffalo",
-   "conference": "Mid-American",
-   "rank": 102,
+   "id": 5,
+   "team": "UAB",
+   "conference": "American Athletic",
+   "rank": 103,
    "rating": -8.9,
-   "wins": 9,
-   "losses": 4,
-   "p_title_game": 1.0,
+   "wins": 6,
+   "losses": 6,
+   "p_title_game": 0.0,
    "p_win_conference": 0.0,
    "p_playoff": 0.0,
    "p_bye": 0.0,
-   "expected_wins": 9.0,
-   "expected_regular_season_wins": 9.0,
+   "expected_wins": 6.0,
+   "expected_regular_season_wins": 6.0,
    "wins_range": [
-    9,
-    9
+    6,
+    6
    ]
   },
   {
    "id": 2655,
    "team": "Tulane",
    "conference": "American Athletic",
-   "rank": 103,
+   "rank": 104,
    "rating": -9.0,
    "wins": 6,
    "losses": 6,
@@ -1978,27 +1997,8 @@
    "id": 48,
    "team": "Delaware",
    "conference": "Conference USA",
-   "rank": 104,
-   "rating": -9.1,
-   "wins": 6,
-   "losses": 6,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 6.0,
-   "expected_regular_season_wins": 6.0,
-   "wins_range": [
-    6,
-    6
-   ]
-  },
-  {
-   "id": 338,
-   "team": "Kennesaw State",
-   "conference": "Conference USA",
    "rank": 105,
-   "rating": -9.1,
+   "rating": -9.0,
    "wins": 6,
    "losses": 6,
    "p_title_game": 0.0,
@@ -2089,29 +2089,10 @@
    ]
   },
   {
-   "id": 218,
-   "team": "Temple",
-   "conference": "American Athletic",
-   "rank": 110,
-   "rating": -11.5,
-   "wins": 3,
-   "losses": 9,
-   "p_title_game": 0.0,
-   "p_win_conference": 0.0,
-   "p_playoff": 0.0,
-   "p_bye": 0.0,
-   "expected_wins": 3.0,
-   "expected_regular_season_wins": 3.0,
-   "wins_range": [
-    3,
-    3
-   ]
-  },
-  {
    "id": 2032,
    "team": "Arkansas State",
    "conference": "Sun Belt",
-   "rank": 111,
+   "rank": 110,
    "rating": -11.5,
    "wins": 5,
    "losses": 7,
@@ -2124,6 +2105,25 @@
    "wins_range": [
     5,
     5
+   ]
+  },
+  {
+   "id": 218,
+   "team": "Temple",
+   "conference": "American Athletic",
+   "rank": 111,
+   "rating": -11.5,
+   "wins": 3,
+   "losses": 9,
+   "p_title_game": 0.0,
+   "p_win_conference": 0.0,
+   "p_playoff": 0.0,
+   "p_bye": 0.0,
+   "expected_wins": 3.0,
+   "expected_regular_season_wins": 3.0,
+   "wins_range": [
+    3,
+    3
    ]
   },
   {
@@ -2511,7 +2511,7 @@
    "team": "Sam Houston",
    "conference": "Conference USA",
    "rank": 132,
-   "rating": -22.8,
+   "rating": -22.7,
    "wins": 1,
    "losses": 11,
    "p_title_game": 0.0,
