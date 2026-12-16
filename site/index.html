@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#002e5d">
+  <meta name="color-scheme" content="dark light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="CFB Blend">
   <meta name="description" content="College football projections: our own preseason-to-postseason team ratings, game predictions, who should make the playoff, and playoff odds from 10,000 simulated seasons.">
@@ -17,7 +18,7 @@
 <body>
   <header class="top">
     <div class="wrap">
-      <h1><a href="#games">CFB Blend</a></h1>
+      <h1><a href="#games"><img src="icon.svg" alt="" width="22" height="22"> CFB Blend</a></h1>
       <p class="sub" id="subtitle">Loading…</p>
     </div>
     <nav class="tabs wrap" aria-label="Sections">
@@ -37,26 +38,15 @@
         <select id="conf" aria-label="Conference"><option value="">All conferences</option></select>
         <label class="toggle"><input id="all" type="checkbox"> All 138</label>
       </div>
+      <div class="seg" id="rank-views" role="group" aria-label="Columns to show">
+        <button type="button" data-view="all">All</button>
+        <button type="button" data-view="ratings">Ratings</button>
+        <button type="button" data-view="playoff">Playoff</button>
+        <button type="button" data-view="should">Should be in</button>
+        <button type="button" data-view="sources">Sources</button>
+      </div>
       <div class="table-scroll">
-        <table id="rank-table">
-          <thead><tr>
-            <th data-sort="rank" class="num">#</th>
-            <th data-sort="d_rank" class="num" title="Places moved since last week">±</th>
-            <th data-sort="name" class="team-col">Team</th>
-            <th data-sort="rating" class="num" title="Rating: points better than an average FBS team on a neutral field">Rtg</th>
-            <th data-sort="rr_lo" class="num" title="Likely rank: where they'd rank 80% of the time, given how uncertain every rating still is">Likely</th>
-            <th data-sort="best_rank" class="num" title="Best so far: rank on this season's results only, no preseason information">Best</th>
-            <th data-sort="earned_rank" class="num" title="Earned: rank by strength of record (how hard their record would be for a playoff-level team)">Earned</th>
-            <th data-sort="p_playoff" class="num" title="Chance to make the 12-team playoff">CFP%</th>
-            <th data-sort="ap" class="num">AP</th>
-            <th data-sort="cfp" class="num cfp-col" title="Committee ranking">CFP</th>
-            <th data-sort="xw" class="num" title="Projected final wins, with the likely range">Wins</th>
-            <th data-sort="share" class="num" title="How much of our model's rating is still the preseason projection">Pre</th>
-            <th data-sort="sp" class="num">SP+</th>
-            <th data-sort="fpi" class="num">FPI</th>
-          </tr></thead>
-          <tbody></tbody>
-        </table>
+        <table id="rank-table"><thead></thead><tbody></tbody></table>
       </div>
       <p class="note">Tap a team for its schedule and odds. Tap a column to sort. <b>Likely</b>: the range of ranks
         a team lands in 80% of the time, given how uncertain the ratings still are. <b>Best</b>: this season's
@@ -65,16 +55,28 @@
     </section>
 
     <section id="view-games" class="view" hidden>
-      <div id="scorecard"></div>
-      <h2 id="games-title">This week</h2>
-      <div class="seg" role="group" aria-label="Sort games">
-        <button type="button" data-sort="quality" aria-pressed="true">Best games</button>
-        <button type="button" data-sort="swing" aria-pressed="false">Playoff swing</button>
-        <button type="button" data-sort="closeness" aria-pressed="false">Closest</button>
+      <div id="headline" class="headline"></div>
+      <div class="dash">
+        <div class="dash-main">
+          <div id="games-block">
+            <h2 id="games-title">This week</h2>
+            <div class="seg" id="game-sort" role="group" aria-label="Sort games">
+              <button type="button" data-sort="quality" aria-pressed="true">Best games</button>
+              <button type="button" data-sort="swing" aria-pressed="false">Playoff swing</button>
+              <button type="button" data-sort="closeness" aria-pressed="false">Closest</button>
+            </div>
+            <p class="note" id="games-note"></p>
+            <div id="week-games" class="cards"></div>
+            <button type="button" id="more-games" class="more" hidden></button>
+          </div>
+          <div id="home-playoff"></div>
+        </div>
+        <aside class="dash-side">
+          <div class="panel" id="top10"></div>
+          <div class="panel" id="movers"></div>
+          <div class="panel" id="scorecard"></div>
+        </aside>
       </div>
-      <p class="note" id="games-note"></p>
-      <div id="week-games" class="cards"></div>
-      <button type="button" id="more-games" class="more" hidden></button>
     </section>
 
     <section id="view-playoff" class="view" hidden>

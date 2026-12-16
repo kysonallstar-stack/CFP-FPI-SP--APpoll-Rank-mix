@@ -1,4 +1,4 @@
-/* CFB Blend: mobile-first, always dark. Neutral black/gray surfaces with BYU
+/* CFB Blend: mobile-first, dark by default with a light mode that follows the device. Neutral black/gray surfaces with BYU
    colors for accents. BYU brand: navy #002E5D, royal #0062B8 (brand.byu.edu).
    Royal is used for fills; text links use a lighter tint so they stay readable. */
 :root {
@@ -17,8 +17,27 @@
   --bar: #2a3038;
   --head: var(--byu-navy);
   --head-text: #ffffff;
-  --radius: 10px;
+  --radius: 12px;
+  --shadow: none;
   color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --text: #14181f;
+    --muted: #5d6673;
+    --line: #dfe3e9;
+    --accent: #0062b8;
+    --accent-soft: #e9f1fb;
+    --good: #15803d;
+    --bad: #dc2626;
+    --bar: #e4e8ee;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+    color-scheme: light;
+  }
+  .swatch { box-shadow: none; }
+  .team-head { box-shadow: none; }
 }
 
 * { box-sizing: border-box; }
@@ -30,7 +49,7 @@ body {
   font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 a { color: var(--accent); }
-.wrap { max-width: 960px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
 
 /* Header + tabs */
 .top {
@@ -40,7 +59,8 @@ a { color: var(--accent); }
   padding-top: env(safe-area-inset-top);
 }
 .top h1 { margin: 0; padding-top: 12px; font-size: 20px; letter-spacing: -0.01em; }
-.top h1 a { color: inherit; text-decoration: none; }
+.top h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.top h1 img { border-radius: 6px; }
 .sub { margin: 2px 0 8px; font-size: 13px; opacity: 0.75; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
@@ -247,3 +267,107 @@ tbody tr:hover td, tbody tr:focus-within td { background: var(--accent-soft); }
 @media (max-width: 480px) { .fcell .logo { display: none; } .ftable { font-size: 12px; } }
 
 [hidden] { display: none !important; }
+
+
+/* ---------- Redesign (Dec 2026) ---------- */
+.card, .bgame, .stat, .dlist li, .sched, .table-scroll, .panel, .fact { box-shadow: var(--shadow); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; }
+.panel[hidden] { display: none; }
+.ptitle { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+  display: flex; justify-content: space-between; align-items: baseline; }
+.ptitle a { text-transform: none; letter-spacing: 0; font-size: 13px; text-decoration: none; }
+
+/* Home: headline facts + two-column dashboard */
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+@media (min-width: 720px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+.fact { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-decoration: none; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px;
+  border-top: 3px solid var(--accent-fill); }
+.fact b { font-size: 16px; display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fact b .logo { width: 20px; height: 20px; flex: none; }
+.fact span { font-size: 12px; color: var(--muted); }
+.dash { display: grid; gap: 16px; }
+@media (min-width: 900px) { .dash { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .dash-side { position: sticky; top: 104px; } }
+.dash-main h2:first-child { margin-top: 0; }
+
+/* Compact ranked lists (top 10, movers, title odds) */
+.mini { list-style: none; margin: 0; padding: 0; }
+.mini + .mini { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.mini li { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; font-size: 14px; }
+.mini li + li { border-top: 1px solid var(--line); }
+.mini .logo { width: 20px; height: 20px; flex: none; }
+.mrank { width: 1.4em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.mname { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mname small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.mmove { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mp { width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.hbar { flex: 2; height: 8px; background: var(--bar); border-radius: 4px; overflow: hidden; }
+.hbar i { display: block; height: 100%; background: var(--accent-fill); border-radius: 4px; }
+.mini.bars .mname { flex: 1.2; }
+
+/* Rating with a small bar */
+.rcell { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.rbar { width: 44px; height: 6px; background: var(--bar); border-radius: 3px; overflow: hidden; display: inline-block; }
+.rbar i { display: block; height: 100%; background: var(--accent-fill); }
+.mini .rcell { font-weight: 600; }
+.teamcell .logo { width: 24px; height: 24px; flex: none; }
+
+/* Scorecard: us vs Vegas */
+.vs { display: grid; gap: 2px; margin-bottom: 6px; }
+.vsrow { display: grid; grid-template-columns: 1fr 4em 4em; align-items: baseline; font-size: 14px; }
+.vsrow b { text-align: right; font-size: 20px; font-variant-numeric: tabular-nums; }
+.vsrow b.dim { font-weight: 600; }
+.vshead { order: -1; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.vshead span { text-align: right; }
+
+/* Segmented control: compact enough for five options on a phone */
+#rank-views { overflow-x: auto; scrollbar-width: none; margin: 0 0 10px; }
+#rank-views button { white-space: nowrap; font-size: 13px; padding: 7px 8px; }
+#rank-views button[aria-pressed="true"], #game-sort button[aria-pressed="true"] { background: var(--accent-fill); color: #fff; }
+
+/* Team page */
+.team-hero { display: flex; align-items: center; gap: 12px; padding: 14px; margin-bottom: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  border-left: 6px solid var(--team); box-shadow: var(--shadow); }
+.hero-logo { width: 56px; height: 56px; object-fit: contain; flex: none; }
+.hero-text { flex: 1; min-width: 0; }
+.hero-text h2 { margin: 0; font-size: 22px; }
+.hero-num { text-align: right; }
+.hero-num b { display: block; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+.hero-num span { font-size: 12px; color: var(--muted); }
+.stats.four { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 560px) { .stats.four { grid-template-columns: repeat(4, 1fr); } }
+.stat small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.chart { padding: 8px 10px 4px; }
+.lchart { width: 100%; height: auto; display: block; }
+.lchart .grid { stroke: var(--line); stroke-width: 1; }
+.lchart .ax { fill: var(--muted); font-size: 12px; }
+.lchart .ln { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.lchart .pt { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.lchart .rk { fill: var(--text); font-size: 11px; font-weight: 600; }
+.chart .note { margin: 0 0 4px; font-size: 12px; }
+.pbar { position: relative; height: 10px; background: var(--bar); border-radius: 5px; margin: 14px 6px 10px; }
+.pseg { position: absolute; top: 0; height: 100%; border-radius: 5px; opacity: 0.55; }
+.pseg.up { background: var(--good); } .pseg.down { background: var(--bad); }
+.pdot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--surface); }
+.pdot.pre, .plegend i.pre { background: var(--muted); }
+.pdot.now, .plegend i.now { background: var(--accent-fill); }
+.plegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+.plegend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; gap: 6px; align-items: baseline; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 10px; font-size: 13px; }
+.chip span { color: var(--muted); }
+@media (max-width: 480px) { #rank-table .rbar { display: none; } .teamcell .logo { width: 20px; height: 20px; } }
+@media (max-width: 480px) {
+  #rank-table th, #rank-table td { padding: 8px 5px; }
+  #rank-table .team-col { min-width: 0; max-width: 9em; }
+  #rank-table .tname { display: block; overflow: hidden; text-overflow: ellipsis; }
+  #rank-table th { font-size: 11px; letter-spacing: 0; }
+}
+@media (max-width: 480px) {
+  #rank-table .teamcell > span:last-child { min-width: 0; }
+  #rank-table .trec { overflow: hidden; text-overflow: ellipsis; max-width: 7.2em; }
+}
+@media (max-width: 719px) { .fact:last-child:nth-child(odd) { grid-column: span 2; } }
